@@ -62,7 +62,14 @@
   padding-top: 48px;
   padding-bottom: 4rem;
   text-align: center;
-  animation: fadeInUp 0.8s ease-out;
+}
+
+.zona-updated {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  opacity: 0.75;
 }
 
 .zona-hero::before {
@@ -334,6 +341,117 @@
   margin: 0;
 }
 
+/* ===== Contexto local y obras ===== */
+.zona-contexto,
+.zona-obras {
+  padding: 4rem 0;
+}
+
+.zona-contexto {
+  background: #fff;
+}
+
+.zona-obras {
+  background-image: radial-gradient(rgba(98, 195, 248, 0.08) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.zona-contexto-container,
+.zona-obras-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.zona-contexto h2,
+.zona-obras h2 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--azul-profundo);
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.zona-contexto p {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin: 0 auto 1.15rem;
+  max-width: 780px;
+}
+
+.zona-obras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.zona-obra-card {
+  background: #fff;
+  border: 1px solid rgba(98, 195, 248, 0.2);
+  border-top: 4px solid var(--celeste-base);
+  border-radius: var(--border-radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.zona-obra-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  color: var(--azul-profundo);
+  margin: 0 0 0.6rem;
+}
+
+.zona-obra-card p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ===== Enlace al interior ===== */
+.zona-interior-link {
+  padding: 2.5rem 2rem;
+  background: #fff;
+}
+
+.zona-interior-link-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--border-radius-xl);
+  border: 1px solid rgba(98, 195, 248, 0.3);
+  background: linear-gradient(135deg, rgba(98, 195, 248, 0.08), rgba(0, 79, 140, 0.04));
+}
+
+.zona-interior-link p {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.zona-interior-link a {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--azul-profundo);
+  text-decoration: none;
+  border-bottom: 2px solid var(--celeste-base);
+  padding-bottom: 2px;
+}
+
+.zona-interior-link a:hover {
+  color: var(--celeste-base);
+}
+
 /* ===== Servicios ===== */
 .zona-servicios {
   padding: 4rem 0;
@@ -584,7 +702,7 @@
   .zona-hero { padding-top: 35px; }
 }
 
-/* ===== Landings de variantes (24 hs / matriculado) ===== */
+/* ===== Landings de variantes (24 hs) ===== */
 
 .zona-variante-areas-text {
   text-align: center;

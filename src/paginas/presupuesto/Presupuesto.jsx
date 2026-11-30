@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import './Presupuesto.css';
 import Navbar from '../../componentes/navbar/Navbar.jsx';
 import Footer from '../../componentes/footer/Footer.jsx';
@@ -25,6 +25,9 @@ const Presupuesto = () => {
   });
   const [errors, setErrors] = useState({});
   const [submitStatus, setSubmitStatus] = useState('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const startedAt = useRef(Date.now());
 
   const zonas = ZONAS.map((z) => z.ciudad).filter(
     (c) => c !== 'Zona Norte' && c !== 'Escobar'
@@ -59,7 +62,14 @@ const Presupuesto = () => {
       const next = validateContact();
       setErrors(next);
       if (Object.keys(next).length > 0) return;
+    } else {
+      const field = ['tipo', 'zona', 'trabajo', 'plazo'][step];
+      if (!answers[field]) {
+        setErrors({ [field]: 'Elegí una opción para continuar.' });
+        return;
+      }
     }
+    setErrors({});
     trackEvent('presupuesto_step', { paso: String(step + 1) });
     setStep((s) => Math.min(s + 1, TOTAL_STEPS - 1));
   };
@@ -86,6 +96,15 @@ const Presupuesto = () => {
       .join('\n');
   };
 
+  const buildMailtoURL = () => {
+    const subject = `Consulta web: ${answers.tipo || 'Proyecto'} en ${
+      answers.zona || 'zona a confirmar'
+    }`;
+    return `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(buildMessage())}`;
+  };
+
   const enviarWhatsApp = () => {
     const next = validateContact();
     setErrors(next);
@@ -100,39 +119,39 @@ const Presupuesto = () => {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
+    setErrorMessage('');
     setSubmitStatus('sending');
     try {
-      const payload = {
-        nombre: answers.nombre,
-        tipo_proyecto: answers.tipo,
-        zona: answers.zona,
-        trabajo: answers.trabajo,
-        plazo: answers.plazo,
-        telefono: answers.telefono,
-        email: answers.email,
-        descripcion: answers.descripcion,
-        _subject: `Presupuesto web de ${answers.nombre} - ${answers.tipo} en ${answers.zona}`,
-        _captcha: 'false',
-      };
-      const response = await fetch(
-        `https://formsubmit.co/ajax/${CONFIG.CONTACT_EMAIL}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify(payload),
-        }
-      );
-      const data = await response.json();
-      if (response.ok && data.success !== 'false') {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          nombre: answers.nombre,
+          tipo_proyecto: answers.tipo,
+          zona: answers.zona,
+          trabajo: answers.trabajo,
+          plazo: answers.plazo,
+          telefono: answers.telefono,
+          email: answers.email,
+          descripcion: answers.descripcion,
+          origen: 'Formulario de presupuesto',
+          _gotcha: honeypot,
+          _ts: startedAt.current,
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && data.ok) {
         trackEvent('presupuesto_submit', { metodo: 'email', tipo: answers.tipo });
         setSubmitStatus('email-success');
       } else {
+        setErrorMessage(data.error || '');
         setSubmitStatus('error');
       }
     } catch {
+      setErrorMessage('');
       setSubmitStatus('error');
     }
   };
@@ -150,6 +169,9 @@ const Presupuesto = () => {
     });
     setErrors({});
     setSubmitStatus('idle');
+    setErrorMessage('');
+    setHoneypot('');
+    startedAt.current = Date.now();
     setStep(0);
   };
 
@@ -161,9 +183,27 @@ const Presupuesto = () => {
     '¿Cuándo lo necesitás?',
   ];
   const camposContacto = [
-    { field: 'nombre', label: 'Nombre *', type: 'text', placeholder: 'Tu nombre' },
-    { field: 'telefono', label: 'Teléfono *', type: 'tel', placeholder: '+54 9 11 XXXX-XXXX' },
-    { field: 'email', label: 'Email *', type: 'email', placeholder: 'tu@email.com' },
+    {
+      field: 'nombre',
+      label: 'Nombre *',
+      type: 'text',
+      placeholder: 'Tu nombre',
+      autoComplete: 'name',
+    },
+    {
+      field: 'telefono',
+      label: 'Teléfono *',
+      type: 'tel',
+      placeholder: '+54 9 11 XXXX-XXXX',
+      autoComplete: 'tel',
+    },
+    {
+      field: 'email',
+      label: 'Email *',
+      type: 'email',
+      placeholder: 'tu@email.com',
+      autoComplete: 'email',
+    },
   ];
 
   return (
@@ -216,11 +256,23 @@ const Presupuesto = () => {
               <div className="presupuesto-error" role="alert">
                 <h2>No pudimos enviar tu consulta</h2>
                 <p>
-                  Probá de nuevo o escribinos directo a nuestro WhatsApp.
+                  {errorMessage || 'Probá de nuevo en unos minutos.'} También
+                  podés escribirnos por WhatsApp o mandarnos un email a{' '}
+                  <a className="presupuesto-email-link" href={buildMailtoURL()}>
+                    {CONFIG.CONTACT_EMAIL}
+                  </a>
+                  .
                 </p>
                 <div className="presupuesto-exito-buttons">
+                  <button
+                    className="btn-presupuesto-email"
+                    onClick={enviarEmail}
+                    disabled={submitStatus === 'sending'}
+                  >
+                    <FaEnvelope /> Reintentar por email
+                  </button>
                   <button className="btn-presupuesto-whatsapp" onClick={enviarWhatsApp}>
-                    <FaWhatsapp /> Reintentar por WhatsApp
+                    <FaWhatsapp /> Enviar por WhatsApp
                   </button>
                   <button className="btn-presupuesto-repetir" onClick={resetQuiz}>
                     Empezar de nuevo
@@ -248,11 +300,19 @@ const Presupuesto = () => {
                               : ''
                           }`}
                           onClick={() => setAnswer(['tipo', 'zona', 'trabajo', 'plazo'][step], opcion)}
+                          aria-pressed={
+                            answers[['tipo', 'zona', 'trabajo', 'plazo'][step]] === opcion
+                          }
                         >
                           {opcion}
                         </button>
                       ))}
                     </div>
+                    {errors[['tipo', 'zona', 'trabajo', 'plazo'][step]] && (
+                      <span className="field-error" role="alert">
+                        {errors[['tipo', 'zona', 'trabajo', 'plazo'][step]]}
+                      </span>
+                    )}
                   </div>
                 )}
 
@@ -265,23 +325,36 @@ const Presupuesto = () => {
                       {answers.trabajo} · {answers.plazo}
                     </div>
                     <div className="presupuesto-form">
-                      {camposContacto.map(({ field, label, type, placeholder }) => (
-                        <div className="presupuesto-form-group" key={field}>
-                          <label htmlFor={`pq-${field}`}>{label}</label>
-                          <input
-                            type={type}
-                            id={`pq-${field}`}
-                            name={field}
-                            value={answers[field]}
-                            onChange={(e) => setAnswer(field, e.target.value)}
-                            aria-invalid={!!errors[field]}
-                            placeholder={placeholder}
-                          />
-                          {errors[field] && (
-                            <span className="field-error">{errors[field]}</span>
-                          )}
-                        </div>
-                      ))}
+                      {camposContacto.map(
+                        ({ field, label, type, placeholder, autoComplete }) => (
+                          <div className="presupuesto-form-group" key={field}>
+                            <label htmlFor={`pq-${field}`}>{label}</label>
+                            <input
+                              type={type}
+                              id={`pq-${field}`}
+                              name={field}
+                              value={answers[field]}
+                              onChange={(e) => setAnswer(field, e.target.value)}
+                              aria-invalid={!!errors[field]}
+                              aria-required="true"
+                              aria-describedby={
+                                errors[field] ? `pq-${field}-error` : undefined
+                              }
+                              autoComplete={autoComplete}
+                              placeholder={placeholder}
+                            />
+                            {errors[field] && (
+                              <span
+                                className="field-error"
+                                id={`pq-${field}-error`}
+                                role="alert"
+                              >
+                                {errors[field]}
+                              </span>
+                            )}
+                          </div>
+                        )
+                      )}
                       <div className="presupuesto-form-group">
                         <label htmlFor="pq-descripcion">
                           Contanos un poco más (opcional)
@@ -295,6 +368,18 @@ const Presupuesto = () => {
                           placeholder="Por ejemplo: necesito pasar a trifásico, es un local de 80 m², el pilar ya está..."
                         />
                       </div>
+                      <div className="presupuesto-hp" aria-hidden="true">
+                        <label htmlFor="pq-gotcha">No completar este campo</label>
+                        <input
+                          id="pq-gotcha"
+                          name="_gotcha"
+                          type="text"
+                          tabIndex={-1}
+                          autoComplete="off"
+                          value={honeypot}
+                          onChange={(e) => setHoneypot(e.target.value)}
+                        />
+                      </div>
                     </div>
                   </div>
                 )}
@@ -306,7 +391,10 @@ const Presupuesto = () => {
                     </button>
                   )}
                   {step < 4 ? (
-                    <button className="btn-presupuesto-siguiente" onClick={nextStep}>
+                    <button
+                      className="btn-presupuesto-siguiente"
+                      onClick={nextStep}
+                    >
                       Siguiente →
                     </button>
                   ) : (
@@ -325,13 +413,22 @@ const Presupuesto = () => {
                       >
                         {submitStatus === 'sending' ? 'Enviando...' : (
                           <>
-                            <FaEnvelope /> Enviar por Email
+                            <FaEnvelope /> Enviar por email
                           </>
                         )}
                       </button>
                     </>
                   )}
                 </div>
+                {step === 4 && (
+                  <p className="presupuesto-email-alt">
+                    Si preferís usar tu cliente de correo,{' '}
+                    <a className="presupuesto-email-link" href={buildMailtoURL()}>
+                      escribinos por email
+                    </a>
+                    . Recibimos la consulta en {CONFIG.CONTACT_EMAIL}.
+                  </p>
+                )}
               </>
             )}
           </div>
@@ -372,10 +469,10 @@ const Presupuesto = () => {
           <div className="presupuesto-cta-container">
             <h2>¿Preferís hablar directo?</h2>
             <div className="presupuesto-cta-buttons">
-              <a className="presupuesto-cta-whatsapp" href="https://wa.me/5491163521258" target="_blank" rel="noopener noreferrer">
+              <a className="presupuesto-cta-whatsapp" href={`https://wa.me/${CONFIG.WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
                 <FaWhatsapp /> WhatsApp directo
               </a>
-              <a className="presupuesto-cta-telefono" href="tel:+5491163521258">
+              <a className="presupuesto-cta-telefono" href={`tel:+${CONFIG.WHATSAPP_NUMBER}`}>
                 <FaPhoneAlt /> Llamar ahora
               </a>
             </div>

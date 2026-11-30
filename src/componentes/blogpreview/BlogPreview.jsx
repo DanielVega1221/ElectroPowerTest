@@ -20,9 +20,9 @@ const speedLinks = [
     text: 'Urgencias eléctricas de día y de noche en toda la zona norte.',
   },
   {
-    to: '/electricista-matriculado',
-    label: 'Electricista matriculado',
-    text: 'Trabajos certificados y en regla, con documentación para habilitaciones.',
+    to: '/obras-electricas-industriales-en-el-interior',
+    label: 'Obras en el interior',
+    text: 'Proyectos industriales con desplazamiento coordinado fuera de la zona norte.',
   },
 ];
 
@@ -35,7 +35,7 @@ const BlogPreview = () => {
           <h2 className="blogpreview-title">Aprendé sobre electricidad con nuestros especialistas</h2>
           <p className="blogpreview-intro">
             Guías, precios y recomendaciones para hogares, comercios e industrias, escritas por nuestro
-            equipo de electricistas matriculados.
+            equipo técnico.
           </p>
         </div>
 

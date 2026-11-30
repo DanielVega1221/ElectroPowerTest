@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import "./AboutUs.css";
-import { useNavigate } from "react-router-dom";
-import { FaWhatsapp, FaEnvelope, FaPhoneAlt } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import { FaWhatsapp, FaPhoneAlt, FaClipboardList } from "react-icons/fa";
 import Navbar from "../../componentes/navbar/Navbar";
 import Footer from "../../componentes/footer/Footer";
 import WhatsAppButton from "../../componentes/whatsappbutton/WhatsAppButton";
@@ -69,25 +69,6 @@ const AboutUs = () => {
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  const consultarWhatsApp = (serviceTitle) => {
-    const phone = "5491163521258";
-    const msg = encodeURIComponent(
-      `Hola! Quisiera saber más información sobre ${serviceTitle}.`
-    );
-    const url = `https://wa.me/${phone}?text=${msg}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
-
-  const consultarEmail = (serviceTitle) => {
-    const email = "electropowerconstrucciones@gmail.com";
-    const subject = encodeURIComponent(`Consulta sobre ${serviceTitle}`);
-    const body = encodeURIComponent(
-      `Hola! Quisiera saber más información sobre ${serviceTitle}.\n\nQuedo atento a su respuesta.\n\nSaludos.`
-    );
-    const url = `mailto:${email}?subject=${subject}&body=${body}`;
-    window.location.href = url;
-  };
-
   return (
     <section className="aboutus" id="aboutus">
       <div className="aboutus-container">
@@ -120,7 +101,7 @@ const AboutUs = () => {
               <p className="aboutus-text">
                 <strong>Electropower</strong> fue fundada por{" "}
                 <strong>Ángel Saldaño</strong>, profesional con amplia
-                experiencia en empresas de primer nivel como Farmaco Argentina,
+                experiencia en empresas como Farmaco Argentina,
                 Laboratorios Roche, Roemmers y Procter & Gamble. Durante más de
                 trece años formó parte de <strong>Edenor</strong>,
                 desempeñándose en áreas clave como calidad de producto,
@@ -180,11 +161,11 @@ const AboutUs = () => {
               Qué Hacemos
             </div>
             <h2 className="services-section-title">
-              Soluciones integrales con calidad garantizada
+              Soluciones integrales para cada instalación
             </h2>
             <p className="services-section-description">
               Brindamos soluciones integrales en los rubros eléctrico, edilicio
-              y de climatización, garantizando calidad, seguridad y cumplimiento
+              y de climatización, con calidad, seguridad y cumplimiento
               normativo.
             </p>
           </div>
@@ -208,18 +189,9 @@ const AboutUs = () => {
                 <li>Líneas subterráneas</li>
               </ul>
               <div className="service-card-actions">
-                <button
-                  className="btn-service-whatsapp"
-                  onClick={() => consultarWhatsApp("Media Tensión")}
-                >
-                  <FaWhatsapp /> Consultar por WhatsApp
-                </button>
-                <button
-                  className="btn-service-email"
-                  onClick={() => consultarEmail("Media Tensión")}
-                >
-                  <FaEnvelope /> Consultar por Mail
-                </button>
+                <Link to="/presupuesto" className="btn-service-presupuesto">
+                  <FaClipboardList /> Pedir presupuesto
+                </Link>
               </div>
             </div>
 
@@ -242,20 +214,9 @@ const AboutUs = () => {
                 <li>Tableros eléctricos</li>
               </ul>
               <div className="service-card-actions">
-                <button
-                  className="btn-service-whatsapp"
-                  onClick={() =>
-                    consultarWhatsApp("Iluminación & Instalaciones")
-                  }
-                >
-                  <FaWhatsapp /> Consultar por WhatsApp
-                </button>
-                <button
-                  className="btn-service-email"
-                  onClick={() => consultarEmail("Iluminación & Instalaciones")}
-                >
-                  <FaEnvelope /> Consultar por Mail
-                </button>
+                <Link to="/presupuesto" className="btn-service-presupuesto">
+                  <FaClipboardList /> Pedir presupuesto
+                </Link>
               </div>
             </div>
 
@@ -270,27 +231,16 @@ const AboutUs = () => {
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
               </div>
-              <h4>Certificaciones & Seguridad</h4>
+              <h4>Mediciones & Seguridad</h4>
               <ul>
                 <li>Medición puesta a tierra</li>
-                <li>Certificaciones DCI</li>
+                <li>Protocolos de medición</li>
                 <li>Urgencias 24 hs</li>
               </ul>
               <div className="service-card-actions">
-                <button
-                  className="btn-service-whatsapp"
-                  onClick={() =>
-                    consultarWhatsApp("Certificaciones & Seguridad")
-                  }
-                >
-                  <FaWhatsapp /> Consultar por WhatsApp
-                </button>
-                <button
-                  className="btn-service-email"
-                  onClick={() => consultarEmail("Certificaciones & Seguridad")}
-                >
-                  <FaEnvelope /> Consultar por Mail
-                </button>
+                <Link to="/presupuesto" className="btn-service-presupuesto">
+                  <FaClipboardList /> Pedir presupuesto
+                </Link>
               </div>
             </div>
 
@@ -312,20 +262,9 @@ const AboutUs = () => {
                 <li>Plomería, gas y albañilería</li>
               </ul>
               <div className="service-card-actions">
-                <button
-                  className="btn-service-whatsapp"
-                  onClick={() =>
-                    consultarWhatsApp("Climatización & Construcción")
-                  }
-                >
-                  <FaWhatsapp /> Consultar por WhatsApp
-                </button>
-                <button
-                  className="btn-service-email"
-                  onClick={() => consultarEmail("Climatización & Construcción")}
-                >
-                  <FaEnvelope /> Consultar por Mail
-                </button>
+                <Link to="/presupuesto" className="btn-service-presupuesto">
+                  <FaClipboardList /> Pedir presupuesto
+                </Link>
               </div>
             </div>
           </div>
@@ -439,8 +378,8 @@ const AboutUs = () => {
                 <polyline points="12 6 12 12 16 14" />
               </svg>
             </div>
-            <div className="stat-number">7+</div>
-            <div className="stat-label">Años de trayectoria</div>
+            <div className="stat-number stat-number--text">Desde 2019</div>
+            <div className="stat-label">Trayectoria</div>
           </div>
           <div className="stat-card">
             <div className="stat-icon-wrapper">
@@ -456,8 +395,8 @@ const AboutUs = () => {
                 <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
               </svg>
             </div>
-            <div className="stat-number">250+</div>
-            <div className="stat-label">Proyectos completados</div>
+            <div className="stat-number stat-number--text">Zona Norte + CABA</div>
+            <div className="stat-label">Cobertura habitual</div>
           </div>
           <div className="stat-card">
             <div className="stat-icon-wrapper">
@@ -475,8 +414,8 @@ const AboutUs = () => {
                 <path d="M16 3.13a4 4 0 010 7.75" />
               </svg>
             </div>
-            <div className="stat-number">50+</div>
-            <div className="stat-label">Clientes industriales</div>
+            <div className="stat-number">24 hs</div>
+            <div className="stat-label">Urgencias</div>
           </div>
           <div className="stat-card">
             <div className="stat-icon-wrapper">
@@ -491,8 +430,8 @@ const AboutUs = () => {
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
             </div>
-            <div className="stat-number">100%</div>
-            <div className="stat-label">Compromiso con la seguridad</div>
+            <div className="stat-number stat-number--text">Baja, media y alta</div>
+            <div className="stat-label">Tensiones que trabajamos</div>
           </div>
         </div>
 
@@ -547,11 +486,11 @@ const AboutUs = () => {
               </div>
               <div className="equipo-info">
                 <h3>Equipo técnico</h3>
-                <span className="equipo-rol">Instaladores matriculados</span>
+                <span className="equipo-rol">Instaladores eléctricos</span>
                 <p>
                   Técnicos y oficiales electricistas con formación en baja y
-                  media tensión, herramientas de medición calibradas y criterio
-                  de trabajo en planta industrial y en obra nueva.
+                  media tensión, herramientas de medición propias y criterio de
+                  trabajo en planta industrial y en obra nueva.
                 </p>
               </div>
             </div>
@@ -590,12 +529,11 @@ const AboutUs = () => {
               Alianzas Estratégicas
             </span>
             <h2 className="partners-title">
-              Confianza de empresas líderes del sector energético
+              Alianzas y empresas con las que trabajamos
             </h2>
             <p className="partners-description">
-              Colaboramos con las principales distribuidoras eléctricas de
-              Argentina y empresas del sector, garantizando calidad y
-              cumplimiento en cada proyecto.
+              Trabajamos junto a distribuidoras eléctricas y empresas del
+              sector, con calidad y cumplimiento en cada proyecto.
             </p>
             <p className="partners-description">
               Habilitación para adquirir medidor de luz con las Compañías
@@ -628,7 +566,7 @@ const AboutUs = () => {
                 <p className="partner-card-description">
                   Empresa Distribuidora y Comercializadora Norte
                 </p>
-                <div className="partner-card-tag">Partner Oficial</div>
+                <div className="partner-card-tag">Habilitación de medidores</div>
               </div>
             </div>
 
@@ -646,7 +584,7 @@ const AboutUs = () => {
                 <p className="partner-card-description">
                   Empresa Distribuidora Sur
                 </p>
-                <div className="partner-card-tag">Partner Oficial</div>
+                <div className="partner-card-tag">Habilitación de medidores</div>
               </div>
             </div>
 
@@ -678,7 +616,7 @@ const AboutUs = () => {
                   Fabricación de Grupos Electrógenos y Servicios Industriales
                 </p>
                 <div className="partner-card-tag partner-card-tag-yellow">
-                  Partner Oficial
+                  Alianza comercial
                 </div>
               </div>
             </div>
@@ -713,7 +651,9 @@ const AboutUsPage = () => {
   return (
     <div className="app">
       <Navbar />
-      <AboutUs />
+      <main>
+        <AboutUs />
+      </main>
       <Footer />
       <WhatsAppButton />
     </div>

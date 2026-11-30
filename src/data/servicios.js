@@ -9,7 +9,7 @@ export const SERVICIOS = [
     keywords:
       'instalaciones eléctricas escobar, instalaciones eléctricas zona norte, tableros eléctricos, pilares medidores, puesta a tierra, instalación eléctrica domiciliaria, instalación eléctrica industrial',
     intro:
-      'Las instalaciones eléctricas son la base de cualquier hogar, comercio o planta industrial. En ElectroPower diseñamos y ejecutamos obras eléctricas de baja, media y alta tensión en Escobar, Garín, Pilar y toda la zona norte de Buenos Aires, con materiales certificados y cumplimiento de la normativa AEA 90364.',
+      'Las instalaciones eléctricas son la base de cualquier hogar, comercio o planta industrial. En ElectroPower diseñamos y ejecutamos obras eléctricas de baja, media y alta tensión en Escobar, Garín, Pilar y toda la zona norte de Buenos Aires, con materiales de primeras marcas y cumplimiento de la normativa AEA 90364.',
     items: [
       'Instalaciones de alta, media y baja tensión aéreas y subterráneas',
       'Diseño y montaje de tableros eléctricos',
@@ -38,18 +38,18 @@ export const SERVICIOS = [
       {
         titulo: 'Ejecución',
         texto:
-          'Ejecutamos la obra con materiales certificados y personal matriculado, minimizando los cortes de servicio.',
+          'Ejecutamos la obra con materiales de primeras marcas y equipo propio, minimizando los cortes de servicio.',
       },
       {
         titulo: 'Verificación y entrega',
         texto:
-          'Mediciones finales, puesta a tierra verificada y documentación para habilitación o garantía.',
+          'Mediciones finales, puesta a tierra verificada y documentación para habilitación o seguro.',
       },
     ],
     incluye: [
       'Instalación desde el pilar o acometida',
       'Tableros de distribución rotulados',
-      'Puesta a tierra con medición certificada',
+      'Puesta a tierra con protocolo de medición',
       'Cumplimiento de la norma AEA 90364',
       'Planos y registros de la instalación',
     ],
@@ -68,7 +68,7 @@ export const SERVICIOS = [
         a: 'Depende del tamaño y la complejidad. En una casa de 3 ambientes, con el pilar resuelto, suele tomar entre 3 y 8 días hábiles.',
       },
       {
-        q: '¿Entregan certificados y planos?',
+        q: '¿Entregan planos y protocolos de medición?',
         a: 'Sí, entregamos la documentación de la instalación y las mediciones de puesta a tierra, necesarias para seguros y habilitaciones.',
       },
       {
@@ -88,7 +88,7 @@ export const SERVICIOS = [
     keywords:
       'climatización zona norte, instalación aire acondicionado escobar, split multisplit, refrigeración industrial, mantenimiento aire acondicionado, aire acondicionado pilar',
     intro:
-      'Un sistema de climatización bien instalado y mantenido garantiza confort y eficiencia energética. Instalamos aires acondicionados split, multisplit y de ventana, y sistemas de refrigeración industrial en Escobar y toda la zona norte.',
+      'Un sistema de climatización bien instalado y mantenido aporta confort y eficiencia energética. Instalamos aires acondicionados split, multisplit y de ventana, y sistemas de refrigeración industrial en Escobar y toda la zona norte.',
     items: [
       'Aires acondicionados split, multisplit y de ventana',
       'Sistemas de refrigeración industrial',
@@ -128,7 +128,7 @@ export const SERVICIOS = [
       'Montaje de split o multisplit',
       'Cañerías de cobre, aislación y cableado',
       'Vacío, carga de gas y prueba de hermeticidad',
-      'Soporte y fijación certificada',
+      'Soporte y fijación según fabricante',
     ],
     noIncluye: [
       'Equipo (se puede cotizar con o sin unidad)',
@@ -167,7 +167,7 @@ export const SERVICIOS = [
       'Pruebas de rigidez dieléctrica',
       'Asesoramiento en distribución de potencia',
       'Proyectos industriales de media tensión',
-      'Certificación de alta eficiencia energética',
+      'Asesoramiento en eficiencia energética',
       'Transformadores de rebaje de 33.000 a 13.200 V y de 13.200 a 380 V',
     ],
     beneficiarios:
@@ -203,14 +203,14 @@ export const SERVICIOS = [
       'Coordinación de cortes con la distribuidora',
     ],
     noIncluye: [
-      'Equipo (se cotiza por separado, nuevo o usado certificado)',
+      'Equipo (se cotiza por separado, nuevo o usado con pruebas)',
       'Obra civil de sala o bases',
       'Transformaciones fuera de los rangos estándar (se evalúan aparte)',
     ],
     faq: [
       {
         q: '¿Trabajan con transformadores usados?',
-        a: 'Sí, pero siempre exigimos que estén en regla: pruebas de rigidez, análisis de aceite y certificación antes de instalarlos.',
+        a: 'Sí, pero siempre exigimos que estén en regla: pruebas de rigidez, análisis de aceite y verificación antes de instalarlos.',
       },
       {
         q: '¿Pueden asesorar sobre la potencia que necesito?',
@@ -228,11 +228,11 @@ export const SERVICIOS = [
     nombre: 'Media Tensión',
     title: 'Media Tensión (13,2 kV y 33 kV) en Zona Norte | ElectroPower',
     description:
-      'Tendido de líneas de media tensión en 13,2 kV y 33 kV, subestaciones transformadoras, mediciones e inspecciones termográficas. Personal certificado.',
+      'Tendido de líneas de media tensión en 13,2 kV y 33 kV, subestaciones transformadoras, mediciones e inspecciones termográficas. Equipo con experiencia en media tensión.',
     keywords:
       'media tensión zona norte, líneas 13.2 kV 33 kV, subestaciones transformadoras, tendido media tensión, inspección termográfica, mantenimiento media tensión',
     intro:
-      'Las instalaciones de media tensión exigen personal certificado y equipamiento específico. Tendemos líneas de 13,2 kV y 33 kV, montamos subestaciones transformadoras y realizamos mediciones y mantenimiento integral para industrias y grandes requerimientos energéticos.',
+      'Las instalaciones de media tensión exigen equipo especializado y equipamiento específico. Tendemos líneas de 13,2 kV y 33 kV, montamos subestaciones transformadoras y realizamos mediciones y mantenimiento integral para industrias y grandes requerimientos energéticos.',
     items: [
       'Tendido de líneas de media tensión aérea en 13,2 kV y 33 kV',
       'Montaje de subestaciones transformadoras',
@@ -244,7 +244,7 @@ export const SERVICIOS = [
     beneficiarios:
       'Plantas industriales, parques industriales (como el Parque Industrial Garín OKS/CIPO), desarrollos y compañías que operan con consumos de potencia que requieren media tensión.',
     banner:
-      'Proyectos de media tensión con personal certificado. Dejanos tu consulta y coordinamos una visita técnica.',
+      'Proyectos de media tensión con equipo propio. Dejanos tu consulta y coordinamos una visita técnica.',
     proceso: [
       {
         titulo: 'Relevamiento técnico',
@@ -259,7 +259,7 @@ export const SERVICIOS = [
       {
         titulo: 'Ejecución',
         texto:
-          'Tendido, montaje de subestaciones y conexiones con personal certificado para alta tensión.',
+          'Tendido, montaje de subestaciones y conexiones con equipo con experiencia en alta tensión.',
       },
       {
         titulo: 'Verificación e informes',
@@ -334,7 +334,7 @@ export const SERVICIOS = [
           'Avanzamos por etapas coordinadas: obra, instalaciones y terminaciones.',
       },
       {
-        titulo: 'Entrega y garantía',
+        titulo: 'Entrega y registro',
         texto:
           'Entregamos con verificaciones eléctricas y un registro de lo ejecutado.',
       },
@@ -361,7 +361,7 @@ export const SERVICIOS = [
       },
       {
         q: '¿Hacen planos y direcciones?',
-        a: 'Coordinamos con profesionales matriculados para presentar documentación ante el municipio cuando la obra lo requiere.',
+        a: 'Coordinamos con estudios de arquitectura e ingeniería para presentar documentación ante el municipio cuando la obra lo requiere.',
       },
     ],
     relacionados: ['instalaciones-electricas', 'climatizacion', 'venta-materiales'],
@@ -377,7 +377,7 @@ export const SERVICIOS = [
     intro:
       'Los materiales correctos hacen la diferencia entre una instalación segura y una que no lo es. Comercializamos cables, protecciones y accesorios de primeras marcas, con asesoramiento técnico para que compres lo que tu instalación realmente necesita.',
     items: [
-      'Cables y conductores certificados',
+      'Cables y conductores de primeras marcas',
       'Térmicas, disyuntores y protecciones',
       'Contactores, relés y automatización',
       'Cajas, conectores y accesorios',
@@ -385,7 +385,7 @@ export const SERVICIOS = [
       'Entrega rápida y stock permanente',
     ],
     beneficiarios:
-      'Particulares, electricistas y empresas que necesitan materiales certificados con garantía y asesoramiento sobre cuál es la protección correcta para cada instalación.',
+      'Particulares, electricistas y empresas que necesitan materiales de primeras marcas y asesoramiento sobre cuál es la protección correcta para cada instalación.',
     banner:
       '¿Necesitás materiales para tu obra o instalación? Consultanos por stock y precios.',
     proceso: [
@@ -406,7 +406,7 @@ export const SERVICIOS = [
       },
     ],
     incluye: [
-      'Cables y conductores certificados',
+      'Cables y conductores de primeras marcas',
       'Térmicas, disyuntores y protecciones',
       'Contactores, relés y automatización',
       'Asesoramiento técnico en cada compra',

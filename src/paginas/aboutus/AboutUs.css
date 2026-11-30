@@ -452,7 +452,7 @@
   font-weight: 700;
 }
 
-/* Service Card Actions (botones de consulta) */
+/* Service Card Actions (deriva al formulario de presupuesto) */
 .service-card-actions {
   display: flex;
   flex-direction: column;
@@ -462,49 +462,31 @@
   border-top: 2px solid #f0f0f0;
 }
 
-.btn-service-whatsapp,
-.btn-service-email {
+.btn-service-presupuesto {
   font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 600;
   padding: 0.9rem 1.5rem;
   border-radius: 8px;
-  border: none;
-  cursor: pointer;
+  background: linear-gradient(135deg, #62C3F8 0%, #3AAFED 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(98, 195, 248, 0.3);
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
   text-align: center;
+  text-decoration: none;
 }
 
-.btn-service-whatsapp {
-  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-  color: white;
-  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
-}
-
-.btn-service-whatsapp:hover {
-  background: linear-gradient(135deg, #128C7E 0%, #075E54 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
-}
-
-.btn-service-email {
-  background: linear-gradient(135deg, #62C3F8 0%, #3AAFED 100%);
-  color: white;
-  box-shadow: 0 4px 15px rgba(98, 195, 248, 0.3);
-}
-
-.btn-service-email:hover {
+.btn-service-presupuesto:hover {
   background: linear-gradient(135deg, #003d6e 0%, #4db3e8 100%);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(98, 195, 248, 0.4);
 }
 
-.btn-service-whatsapp:active,
-.btn-service-email:active {
+.btn-service-presupuesto:active {
   transform: translateY(0);
 }
 
@@ -832,6 +814,12 @@
   position: relative;
   z-index: 1;
   display: block;
+}
+
+.stat-number--text {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  min-height: 2.3em;
 }
 
 .stat-label {
@@ -1739,8 +1727,7 @@
     font-size: 0.95rem;
   }
 
-  .btn-service-whatsapp,
-  .btn-service-email {
+  .btn-service-presupuesto {
     font-size: 0.9rem;
     padding: 0.8rem 1.2rem;
   }

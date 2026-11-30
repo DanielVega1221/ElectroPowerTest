@@ -19,20 +19,20 @@ import logoDilegno from '../../assets/logodilegno.webp';
 import logoCampagnoni from '../../assets/CAMPAGNONI.webp';
 
 const clientLogos = [
-  { src: logoAkapol, alt: 'Akapol' },
-  { src: logoEdenor, alt: 'Edenor' },
-  { src: logoEdesur, alt: 'Edesur' },
-  { src: logoElena, alt: 'Elena Dardas Administraciones', grayscale: true },
-  { src: logoGrundfos, alt: 'Grundfos', invert: true },
-  { src: logoNovapaking, alt: 'Novapaking' },
-  { src: logoPraga, alt: 'Praga' },
-  { src: logoQuest, alt: 'Quest School' },
-  { src: logoSmata, alt: 'SMATA' },
-  { src: logoTerranova, alt: 'Terranova' },
-  { src: logoWoodbridge, alt: 'Woodbridge' },
-  { src: logoYpg, alt: 'YPG' },
-  { src: logoDilegno, alt: 'Dilegno' },
-  { src: logoCampagnoni, alt: 'Campagnoni' },
+  { src: logoAkapol, alt: 'Akapol', w: 73, h: 28 },
+  { src: logoEdenor, alt: 'Edenor', w: 91, h: 28 },
+  { src: logoEdesur, alt: 'Edesur', w: 119, h: 28 },
+  { src: logoElena, alt: 'Elena Dardas Administraciones', grayscale: true, w: 49, h: 28 },
+  { src: logoGrundfos, alt: 'Grundfos', invert: true, w: 190, h: 28 },
+  { src: logoNovapaking, alt: 'Novapaking', w: 56, h: 28 },
+  { src: logoPraga, alt: 'Praga', w: 134, h: 28 },
+  { src: logoQuest, alt: 'Quest School', w: 88, h: 28 },
+  { src: logoSmata, alt: 'SMATA', w: 88, h: 28 },
+  { src: logoTerranova, alt: 'Terranova', w: 41, h: 28 },
+  { src: logoWoodbridge, alt: 'Woodbridge', w: 144, h: 28 },
+  { src: logoYpg, alt: 'YPG', w: 111, h: 28 },
+  { src: logoDilegno, alt: 'Dilegno', w: 64, h: 28 },
+  { src: logoCampagnoni, alt: 'Campagnoni', w: 83, h: 28 },
 ];
 
 const isPrerendered =
@@ -133,14 +133,14 @@ const Hero = () => {
         </div>
 
         <div className="hero-clients" ref={phraseRef}>
-          <p className="hero-clients-label">Empresas que confían en nosotros</p>
+          <p className="hero-clients-label">Algunas empresas con las que trabajamos</p>
           <div className="hero-clients-track-wrapper">
             <div className="hero-clients-track">
               {clientLogos.map((logo, i) => (
-                <img key={i} src={logo.src} alt={logo.alt} loading="lazy" decoding="async" className={logo.invert ? 'logo-invert' : logo.grayscale ? 'logo-grayscale' : ''} />
+                <img key={i} src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} loading="lazy" decoding="async" className={logo.invert ? 'logo-invert' : logo.grayscale ? 'logo-grayscale' : ''} />
               ))}
               {clientLogos.map((logo, i) => (
-                <img key={`dup-${i}`} src={logo.src} alt="" aria-hidden="true" loading="lazy" decoding="async" className={logo.invert ? 'logo-invert' : logo.grayscale ? 'logo-grayscale' : ''} />
+                <img key={`dup-${i}`} src={logo.src} alt="" aria-hidden="true" width={logo.w} height={logo.h} loading="lazy" decoding="async" className={logo.invert ? 'logo-invert' : logo.grayscale ? 'logo-grayscale' : ''} />
               ))}
             </div>
           </div>

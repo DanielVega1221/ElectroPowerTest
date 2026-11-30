@@ -70,9 +70,9 @@ const Terms = () => {
           <div className="content-card">
             <h3>4. Garantías y Responsabilidades</h3>
             <p>
-              Todos nuestros trabajos incluyen garantía según el tipo de servicio contratado. 
-              La garantía cubre defectos de mano de obra y materiales por el período especificado 
-              en el contrato o presupuesto aceptado.
+              Las condiciones de garantía se acuerdan por escrito en cada
+              presupuesto y quedan especificadas en el contrato o presupuesto
+              aceptado, según el tipo de servicio contratado.
             </p>
             <p>
               ElectroPower se compromete a realizar todos los trabajos siguiendo las normativas 
@@ -285,7 +285,9 @@ const TermsPage = () => {
   return (
     <div className="app">
       <Navbar />
-      <Terms />
+      <main>
+        <Terms />
+      </main>
       <Footer />
       <WhatsAppButton />
     </div>

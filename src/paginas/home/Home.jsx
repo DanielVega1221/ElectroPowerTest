@@ -2,7 +2,7 @@ import Navbar from "../../componentes/navbar/Navbar";
 import Hero from "../../componentes/hero/Hero";
 import HowWeWork from "../../componentes/howwework/HowWeWork";
 import WhyChoose from "../../componentes/whychoose/WhyChoose";
-import Reviews from "../../componentes/reviews/Reviews";
+import Compromiso from "../../componentes/compromiso/Compromiso";
 import Gallery from "../../componentes/gallery/Gallery"
 import BlogPreview from "../../componentes/blogpreview/BlogPreview";
 import Location from "../../componentes/location/Location";
@@ -14,14 +14,16 @@ const Home = () => {
   return (
     <>
       <Navbar />
-      <Hero />
-      <HowWeWork />
-      <WhyChoose />
-      <Reviews />
-      <Gallery />
-      <BlogPreview />
-      <Location />
-      <Contact />
+      <main>
+        <Hero />
+        <HowWeWork />
+        <WhyChoose />
+        <Compromiso />
+        <Gallery />
+        <BlogPreview />
+        <Location />
+        <Contact />
+      </main>
       <Footer />
       <WhatsAppButton />
     </>

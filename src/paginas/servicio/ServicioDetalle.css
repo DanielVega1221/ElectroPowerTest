@@ -62,7 +62,6 @@
   padding-top: 48px;
   padding-bottom: 4rem;
   text-align: center;
-  animation: fadeInUp 0.8s ease-out;
 }
 
 .servicio-hero-container {
@@ -346,6 +345,38 @@
   color: #fff;
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(0, 79, 140, 0.25);
+}
+
+.servicio-zonas-interior {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--border-radius-lg);
+  border: 1px solid rgba(98, 195, 248, 0.35);
+  background: linear-gradient(135deg, rgba(98, 195, 248, 0.1), rgba(0, 79, 140, 0.04));
+  text-decoration: none;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.servicio-zonas-interior:hover {
+  border-color: var(--celeste-base);
+  box-shadow: 0 8px 22px rgba(98, 195, 248, 0.18);
+}
+
+.servicio-zonas-interior-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--azul-profundo);
+}
+
+.servicio-zonas-interior-text {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
 }
 
 /* ===== Proceso ===== */

@@ -89,6 +89,7 @@ const NoticiaDetalle = ({ slug: slugProp }) => {
     return (
       <>
         <Navbar />
+        <main>
         <section className="noticias">
           <div className="noticias-hero">
             <div className="noticias-container">
@@ -104,6 +105,7 @@ const NoticiaDetalle = ({ slug: slugProp }) => {
             </div>
           </div>
         </section>
+        </main>
         <WhatsAppButton />
         <Footer />
       </>
@@ -135,6 +137,7 @@ const NoticiaDetalle = ({ slug: slugProp }) => {
     <>
       <Navbar />
 
+      <main>
       <section className="noticias">
         <div className="noticias-hero">
           <div className="noticias-container">
@@ -176,6 +179,8 @@ const NoticiaDetalle = ({ slug: slugProp }) => {
                   <img
                     src="/logos/electropower.png"
                     alt="Logo de ElectroPower"
+                    width="44"
+                    height="56"
                     loading="lazy"
                     decoding="async"
                   />
@@ -192,6 +197,8 @@ const NoticiaDetalle = ({ slug: slugProp }) => {
                     <img
                       src="/logos/galan.png"
                       alt="Logo de Grupo Galan"
+                      width="56"
+                      height="56"
                       loading="lazy"
                       decoding="async"
                     />
@@ -243,7 +250,13 @@ const NoticiaDetalle = ({ slug: slugProp }) => {
                     <ul className="noticias-list">
                       {card.items.map((item, idx) => (
                         <li key={idx}>
-                          <img src={rayito} alt="" className="item-rayito" />
+                          <img
+                            src={rayito}
+                            alt=""
+                            width="18"
+                            height="18"
+                            className="item-rayito"
+                          />
                           {item}
                         </li>
                       ))}
@@ -296,6 +309,7 @@ const NoticiaDetalle = ({ slug: slugProp }) => {
           )}
         </div>
       </section>
+      </main>
 
       <WhatsAppButton />
 

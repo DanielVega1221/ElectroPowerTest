@@ -30,6 +30,7 @@ const Noticias = () => {
     <>
       <Navbar />
 
+      <main>
       <section className="noticias">
         <div className="noticias-hero">
           <div className="noticias-container">
@@ -92,6 +93,7 @@ const Noticias = () => {
           )}
         </div>
       </section>
+      </main>
 
       <WhatsAppButton />
 

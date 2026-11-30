@@ -1,3 +1,7 @@
+// DEPRECADO — no usar.
+// Este componente ya no se importa en ninguna página. Los testimonios que
+// contiene son de ejemplo y NO deben publicarse (el sitio muestra la sección
+// "Nuestro compromiso" en su lugar). Se conserva solo como referencia.
 import './Reviews.css';
 import { FaStar, FaQuoteLeft } from 'react-icons/fa';
 

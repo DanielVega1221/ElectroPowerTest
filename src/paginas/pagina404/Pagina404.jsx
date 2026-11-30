@@ -24,6 +24,7 @@ const Pagina404 = () => {
   return (
     <>
       <Navbar />
+      <main>
       <section className="notfound" aria-labelledby="nf-title">
         {/* Fondo con patrón y viñeta */}
         <div className="nf-bg" aria-hidden="true" />
@@ -66,6 +67,7 @@ const Pagina404 = () => {
         </button>
         </div>
       </section>
+      </main>
 
       <WhatsAppButton />
       <Footer />

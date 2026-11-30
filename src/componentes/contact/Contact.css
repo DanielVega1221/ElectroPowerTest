@@ -234,6 +234,41 @@
   box-shadow: 0 12px 35px rgba(37, 211, 102, 0.5);
 }
 
+.contact-cta-email {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.95rem 2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--azul-profundo);
+  background: rgba(98, 195, 248, 0.08);
+  border: 2px solid rgba(0, 79, 140, 0.25);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  font-family: var(--font-body);
+}
+
+.contact-cta-email:hover {
+  transform: translateY(-2px);
+  border-color: var(--celeste-base);
+  background: rgba(98, 195, 248, 0.16);
+}
+
+.info-email-link {
+  color: var(--azul-profundo);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.info-email-link:hover {
+  color: var(--celeste-base);
+}
+
 .contact-info {
   display: flex;
   flex-direction: column;

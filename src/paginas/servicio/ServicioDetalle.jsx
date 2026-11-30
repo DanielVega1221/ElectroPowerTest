@@ -168,13 +168,13 @@ const ServicioDetalle = ({ slug }) => {
             <h2>Zonas donde trabajamos</h2>
             <p className="servicio-zonas-text">
               Realizamos {servicio.nombre.toLowerCase()} en las localidades del
-              corredor norte de Buenos Aires y, para obras industriales, con
-              desplazamiento a las provincias limítrofes. Elegí tu zona para
-              más información:
+              corredor norte de Buenos Aires. Para obras industriales,
+              coordinamos desplazamientos al interior del país con
+              precalificación previa.
             </p>
             <h3 className="servicio-zonas-subtitle">Zona norte de Buenos Aires</h3>
             <div className="servicio-zonas-grid">
-              {ZONAS.filter((z) => z.tipo !== 'provincia').map((z) => (
+              {ZONAS.map((z) => (
                 <Link
                   to={`/${z.slug}`}
                   className="servicio-zona-link"
@@ -184,20 +184,18 @@ const ServicioDetalle = ({ slug }) => {
                 </Link>
               ))}
             </div>
-            <h3 className="servicio-zonas-subtitle">
-              Obras industriales en provincias limítrofes
-            </h3>
-            <div className="servicio-zonas-grid">
-              {ZONAS.filter((z) => z.tipo === 'provincia').map((z) => (
-                <Link
-                  to={`/${z.slug}`}
-                  className="servicio-zona-link"
-                  key={z.slug}
-                >
-                  {z.ciudad}
-                </Link>
-              ))}
-            </div>
+            <Link
+              to="/obras-electricas-industriales-en-el-interior"
+              className="servicio-zonas-interior"
+            >
+              <span className="servicio-zonas-interior-title">
+                Obras eléctricas industriales en el interior
+              </span>
+              <span className="servicio-zonas-interior-text">
+                Córdoba, Santa Fe, Entre Ríos y La Pampa · Ver criterios y
+                cobertura →
+              </span>
+            </Link>
           </div>
         </section>
 

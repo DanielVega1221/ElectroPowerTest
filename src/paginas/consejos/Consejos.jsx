@@ -30,6 +30,7 @@ const Consejos = () => {
     <>
       <Navbar />
 
+      <main>
       <section className="noticias">
         <div className="noticias-hero">
           <div className="noticias-container">
@@ -47,7 +48,7 @@ const Consejos = () => {
               <p className="subtitle fade-in-up delay-3">
                 Guías, precios y recomendaciones prácticas sobre el mundo
                 eléctrico para hogares, comercios e industrias, escritas por
-                nuestros electricistas matriculados.
+                nuestro equipo técnico.
               </p>
             </div>
           </div>
@@ -92,6 +93,7 @@ const Consejos = () => {
           )}
         </div>
       </section>
+      </main>
 
       <WhatsAppButton />
 

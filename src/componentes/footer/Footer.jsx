@@ -15,7 +15,7 @@ const Footer = () => {
         <div className="footer-content">
           <div className="footer-brand">
             <h3 className="footer-logo">
-              <img src={logo} alt="ElectroPower Logo" className="logo-icon" />
+              <img src={logo} alt="ElectroPower Logo" className="logo-icon" width="55" height="55" />
               ElectroPower
             </h3>
             <p className="footer-tagline">
@@ -32,7 +32,7 @@ const Footer = () => {
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   <path d="M9 12l2 2 4-4" />
                 </svg>
-                <span>Certificado</span>
+                <span>Normativa AEA</span>
               </div>
               <div className="cert-badge">
                 <svg

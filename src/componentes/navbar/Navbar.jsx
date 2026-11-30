@@ -69,7 +69,14 @@ const Navbar = () => {
     <nav className={`navbar ${isScrolled ? "navbar-scrolled" : ""}`}>
       <div className="navbar-container">
         <Link to="/" className="navbar-brand" onClick={goHomeTop}>
-          <img src={logo} alt="ElectroPower Logo" className="brand-logo" />
+          <img
+            src={logo}
+            alt="ElectroPower Logo"
+            className="brand-logo"
+            width="47"
+            height="60"
+            fetchPriority="high"
+          />
           <span className="brand-name">ElectroPower</span>
         </Link>
 
@@ -89,6 +96,8 @@ const Navbar = () => {
               src={logo}
               alt="ElectroPower Logo"
               className="mobile-menu-logo"
+              width="39"
+              height="50"
             />
             <span className="mobile-menu-brand">ElectroPower</span>
           </div>

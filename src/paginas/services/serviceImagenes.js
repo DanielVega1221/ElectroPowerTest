@@ -28,6 +28,6 @@ export const IMAGENES_SERVICIO = {
   },
   "venta-materiales": {
     src: ventaMateriales,
-    alt: "Cables y conductores eléctricos certificados",
+    alt: "Cables y conductores eléctricos de primeras marcas",
   },
 };

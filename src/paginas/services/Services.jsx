@@ -22,11 +22,6 @@ const Services = () => {
     );
   };
 
-  const consultarWhatsApp = (serviceTitle, serviceDescription) => {
-    const msg = `Hola! Quisiera saber más información sobre ${serviceTitle}. ${serviceDescription}`;
-    window.open(getWhatsAppURL(msg), "_blank", "noopener,noreferrer");
-  };
-
   return (
     <section className="services" id="services">
       <div className="services-container">
@@ -38,13 +33,12 @@ const Services = () => {
             En <strong>ElectroPower</strong> ofrecemos soluciones eléctricas
             completas para proyectos{" "}
             <strong>residenciales, comerciales e industriales.</strong>
-            Con experiencia desde 2019, nuestro equipo de profesionales
-            certificados garantiza calidad, seguridad y eficiencia en cada
-            trabajo.
+            Con experiencia desde 2019, nuestro equipo técnico aporta
+            calidad, seguridad y eficiencia en cada trabajo.
           </p>
           <p className="services-subtitle-secondary">
-            Tocá cada servicio para ver la información completa de alcance,
-            proceso de trabajo y a quién está dirigido.
+            Elegí el trabajo que necesitás y contanos tu caso: te orientamos y
+            te armamos un presupuesto sin cargo.
           </p>
         </div>
 
@@ -52,7 +46,7 @@ const Services = () => {
           {SERVICIOS.map((service, index) => (
             <Link
               key={service.slug}
-              to={`/servicios/${service.slug}`}
+              to="/presupuesto"
               className="service-card"
               style={{ animationDelay: `${0.1 * (index + 1)}s` }}
             >
@@ -81,16 +75,6 @@ const Services = () => {
                 <span className="service-link-detalle">
                   Ver información completa →
                 </span>
-                <button
-                  className="btn-service-whatsapp"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    consultarWhatsApp(service.nombre, service.description);
-                  }}
-                >
-                  <FaWhatsapp /> Consultar por WhatsApp
-                </button>
               </div>
             </Link>
           ))}
@@ -159,7 +143,9 @@ const ServicesPage = () => {
   return (
     <>
       <Navbar />
-      <Services />
+      <main>
+        <Services />
+      </main>
       <Footer />
       <WhatsAppButton />
     </>

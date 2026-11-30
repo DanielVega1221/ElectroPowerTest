@@ -3,6 +3,7 @@ import Navbar from '../../componentes/navbar/Navbar.jsx';
 import Footer from '../../componentes/footer/Footer.jsx';
 import WhatsAppButton from '../../componentes/whatsappbutton/WhatsAppButton.jsx';
 import { getZona } from '../../data/zonas';
+import { getZonaDetalle } from '../../data/zonasDetalle';
 import { Link } from 'react-router-dom';
 import {
   FaClipboardList,
@@ -17,30 +18,7 @@ import { getWhatsAppURL } from '../../lib/analytics';
 const ZONA_BADGES_DEFAULT = [
   'Urgencias 24 hs',
   'Presupuesto sin cargo',
-  'Media tensión certificada',
-];
-
-const SERVICIOS_PROVINCIA = [
-  {
-    href: '/servicios/instalaciones-electricas',
-    nombre: 'Instalaciones eléctricas industriales',
-    descripcion: 'Plantas, tableros y distribuciones con normativa AEA.',
-  },
-  {
-    href: '/servicios/media-tension',
-    nombre: 'Media tensión',
-    descripcion: 'Líneas 13,2 kV y 33 kV, subestaciones y mantenimiento.',
-  },
-  {
-    href: '/servicios/transformadores',
-    nombre: 'Transformadores',
-    descripcion: 'Instalación, mantenimiento y pruebas de rigidez dieléctrica.',
-  },
-  {
-    href: '/servicios/instalaciones-electricas',
-    nombre: 'Tableros y comando',
-    descripcion: 'Tableros de distribución y fuerza motriz para industria.',
-  },
+  'Media tensión',
 ];
 
 const SERVICIOS_ZONA = [
@@ -78,17 +56,15 @@ const SERVICIOS_ZONA = [
 
 const ZonaLanding = ({ slug }) => {
   const zona = getZona(slug);
+  const detalle = getZonaDetalle(slug);
 
   if (!zona) return null;
 
-  const esProvincia = zona.tipo === 'provincia';
-  const titulo = esProvincia
-    ? `Electricista industrial en ${zona.ciudad}`
-    : `Electricista en ${zona.ciudad}`;
+  const titulo = `Electricista en ${zona.ciudad}`;
   const badges = zona.badges || ZONA_BADGES_DEFAULT;
-  const servicios = esProvincia ? SERVICIOS_PROVINCIA : SERVICIOS_ZONA;
   const sinSufijo = ['Zona Norte', 'Capital Federal'].includes(zona.ciudad);
   const intro = `${zona.intro.replace(/[.\s]+$/, '')}.`;
+  const faqs = [...zona.faq, ...((detalle && detalle.faqExtra) || [])];
   const whatsappURL = getWhatsAppURL(
     `Hola ElectroPower, necesito un electricista en ${zona.ciudad}.`
   );
@@ -108,12 +84,10 @@ const ZonaLanding = ({ slug }) => {
               <span className="breadcrumb-sep">/</span>
               <span className="breadcrumb-current">{titulo}</span>
             </nav>
-            <span className="zona-badge-pill">
-              {esProvincia ? 'OBRAS EN PROVINCIA' : 'ZONA NORTE'}
-            </span>
+            <span className="zona-badge-pill">ZONA NORTE</span>
             <h1 className="zona-hero-title">
               {titulo}
-              {!esProvincia && !sinSufijo && ' y alrededores'}
+              {!sinSufijo && ' y alrededores'}
             </h1>
             <div className="zona-divider">
               <span></span>
@@ -126,6 +100,11 @@ const ZonaLanding = ({ slug }) => {
                 </span>
               ))}
             </div>
+            {detalle && (
+              <p className="zona-updated">
+                Contenido actualizado en noviembre de 2026
+              </p>
+            )}
           </div>
         </section>
 
@@ -150,12 +129,41 @@ const ZonaLanding = ({ slug }) => {
           </div>
         </section>
 
+        {detalle && (
+          <section className="zona-contexto">
+            <div className="zona-contexto-container">
+              <span className="zona-section-badge">LA ZONA</span>
+              <h2>Trabajar en {zona.ciudad}</h2>
+              {detalle.contexto.map((parrafo, idx) => (
+                <p key={idx}>{parrafo}</p>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {detalle && (
+          <section className="zona-obras">
+            <div className="zona-obras-container">
+              <span className="zona-section-badge">OBRAS FRECUENTES</span>
+              <h2>Qué hacemos en {zona.ciudad}</h2>
+              <div className="zona-obras-grid">
+                {detalle.obras.map((obra) => (
+                  <article className="zona-obra-card" key={obra.titulo}>
+                    <h3>{obra.titulo}</h3>
+                    <p>{obra.texto}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         <section className="zona-servicios">
           <div className="zona-servicios-container">
             <span className="zona-section-badge">SERVICIOS</span>
             <h2>Servicios disponibles en {zona.ciudad}</h2>
             <div className="zona-servicios-grid">
-              {servicios.map((servicio) => (
+              {SERVICIOS_ZONA.map((servicio) => (
                 <Link
                   className="zona-servicio-card"
                   to={servicio.href}
@@ -178,7 +186,7 @@ const ZonaLanding = ({ slug }) => {
             <span className="zona-section-badge">FAQ</span>
             <h2>Preguntas frecuentes en {zona.ciudad}</h2>
             <div className="zona-faq-list">
-              {zona.faq.map((item, idx) => (
+              {faqs.map((item, idx) => (
                 <details className="zona-faq-item" key={idx}>
                   <summary>{item.q}</summary>
                   <p>{item.a}</p>
@@ -188,9 +196,23 @@ const ZonaLanding = ({ slug }) => {
           </div>
         </section>
 
+        {detalle && (
+          <section className="zona-interior-link">
+            <div className="zona-interior-link-container">
+              <p>
+                ¿La obra está fuera de la zona norte? Coordinamos obras
+                industriales en el interior del país.
+              </p>
+              <Link to="/obras-electricas-industriales-en-el-interior">
+                Ver obras eléctricas industriales en el interior →
+              </Link>
+            </div>
+          </section>
+        )}
+
         <section className="zona-cta">
           <div className="zona-cta-container">
-            <h2>¿Necesitás un electricista{esProvincia ? ' industrial' : ''} en {zona.ciudad}?</h2>
+            <h2>¿Necesitás un electricista en {zona.ciudad}?</h2>
             <div className="zona-cta-buttons">
               <Link to="/presupuesto" className="btn-zona-presupuesto">
                 <FaClipboardList /> Solicitar mi presupuesto

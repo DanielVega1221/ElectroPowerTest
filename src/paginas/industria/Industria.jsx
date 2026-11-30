@@ -19,8 +19,8 @@ import {
   FaPhoneAlt,
   FaFilePdf,
 } from 'react-icons/fa';
-import { CASOS } from '../../data/casos';
 import { getWhatsAppURL, trackEvent } from '../../lib/analytics';
+import { FAQ_INDUSTRIA } from '../../data/industria.js';
 
 const RUBROS = [
   {
@@ -66,19 +66,19 @@ const ESTRUCTURA = [
     icon: <FaShieldAlt />,
     titulo: 'Materiales y documentación',
     texto:
-      'Materiales certificados IRAM/AEA, planos, mediciones y protocolos listos para auditorías, seguros y habilitaciones.',
+      'Materiales de primeras marcas, planos, mediciones y protocolos listos para auditorías, seguros y habilitaciones.',
   },
   {
     icon: <FaBolt />,
-    titulo: 'Personal certificado en MT',
+    titulo: 'Experiencia en media tensión',
     texto:
-      'Operadores habilitados para media tensión que trabajan sobre líneas de 13,2 kV y 33 kV con procedimientos estrictos.',
+      'Equipo con experiencia en media tensión, trabajando sobre líneas de 13,2 kV y 33 kV con procedimientos estrictos.',
   },
   {
     icon: <FaTruck />,
-    titulo: 'Flota propia',
+    titulo: 'Movilidad propia',
     texto:
-      'Equipos y vehículos propios, con el utillaje necesario para responder rápido en obras y urgencias en planta.',
+      'Vehículos propios para responder rápido en obras y urgencias en planta.',
   },
   {
     icon: <FaPlug />,
@@ -87,27 +87,6 @@ const ESTRUCTURA = [
       'Gestionamos operativos de corte con la distribuidora para minimizar el impacto en tu producción.',
   },
 ];
-
-const FAQ_INDUSTRIA = [
-  {
-    q: '¿Trabajan dentro de parques industriales?',
-    a: 'Sí. Ejecutamos obras en el Parque Industrial OKS/CIPO de Garín, la Plaza Industrial Escobar y otros parques de la zona, cumpliendo los requisitos administrativos que se exigen en cada predio.',
-  },
-  {
-    q: '¿Pueden responder ante un corte o falla en planta?',
-    a: 'Contamos con guardia para urgencias. Ante una falla o corte enviamos personal y equipamiento para restablecer el servicio lo antes posible.',
-  },
-  {
-    q: '¿Qué documentación entregan al cierre de la obra?',
-    a: 'Planos, protocolos de medición, certificados de puesta a tierra y un informe técnico del trabajo, listos para presentar ante gerencia, auditorías y compañías de seguros.',
-  },
-  {
-    q: '¿Hacen mantenimiento preventivo anual?',
-    a: 'Sí, diseñamos planes a medida: termografía, torque de conexiones, verificación de protecciones, análisis de puesta a tierra y mediciones, con informes periódicos.',
-  },
-];
-
-const CASOS_INDUSTRIALES = CASOS.filter((c) => c.sector === 'Industrial');
 
 const Industria = () => {
   const whatsappMessage = (contexto) =>
@@ -147,7 +126,7 @@ const Industria = () => {
               <span className="industria-badge-item">✓ Media tensión 13,2 kV y 33 kV</span>
               <span className="industria-badge-item">✓ Mantenimiento programado</span>
               <span className="industria-badge-item">✓ Respuesta ante urgencias</span>
-              <span className="industria-badge-item">✓ Documentación y certificaciones</span>
+              <span className="industria-badge-item">✓ Documentación de obra y protocolos</span>
             </div>
           </div>
         </section>
@@ -193,37 +172,6 @@ const Industria = () => {
           </div>
         </section>
 
-        {CASOS_INDUSTRIALES.length > 0 && (
-          <section className="industria-casos">
-            <div className="industria-container">
-              <span className="industria-section-badge">RESULTADOS</span>
-              <h2>Casos reales en industria</h2>
-              <div className="industria-casos-grid">
-                {CASOS_INDUSTRIALES.map((caso) => (
-                  <div className="industria-caso-card" key={caso.id}>
-                    <div className="industria-caso-head">
-                      <h3>{caso.cliente}</h3>
-                      <span className="industria-caso-zona">
-                        {caso.zona} · {caso.anio}
-                      </span>
-                    </div>
-                    <h4>{caso.titulo}</h4>
-                    <p>{caso.descripcion}</p>
-                    <div className="industria-caso-servicios">
-                      {caso.servicios.map((s) => (
-                        <span key={s}>{s}</span>
-                      ))}
-                    </div>
-                    <div className="industria-caso-resultado">
-                      <strong>Resultado:</strong> {caso.resultado}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
         <section className="industria-trabajamos">
           <div className="industria-container">
             <h2>¿Cómo trabajamos con industrias?</h2>
@@ -246,7 +194,7 @@ const Industria = () => {
               <div className="industria-paso">
                 <span className="paso-numero">4</span>
                 <h3>Mantenimiento y control</h3>
-                <p>Plan preventivo continuo con informes y certificaciones.</p>
+                <p>Plan preventivo continuo con informes y protocolos de medición.</p>
               </div>
             </div>
           </div>

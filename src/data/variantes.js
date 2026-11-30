@@ -69,7 +69,7 @@ export const VARIANTES = [
       },
       {
         q: '¿Atienden urgencias industriales y de media tensión?',
-        a: 'Sí, respondemos fallas en plantas, tableros principales, media tensión y transformadores con personal certificado, coordinando el corte con la distribuidora cuando hace falta.',
+        a: 'Sí, respondemos fallas en plantas, tableros principales, media tensión y transformadores con equipo con experiencia, coordinando el corte con la distribuidora cuando hace falta.',
       },
       {
         q: '¿Qué debo hacer mientras espero?',
@@ -77,80 +77,6 @@ export const VARIANTES = [
       },
     ],
     cta: '¿Necesitás un electricista urgente hoy?',
-  },
-  {
-    slug: 'electricista-matriculado',
-    h1: 'Electricista matriculado en Escobar y Zona Norte',
-    badge: 'MATRICULADO',
-    title: 'Electricista Matriculado en Escobar y Zona Norte | ElectroPower',
-    description:
-      'Electricista matriculado en Escobar, Garín y Zona Norte. Instalaciones en regla, certificadas y con documentación para seguros y habilitaciones. Presupuesto sin cargo.',
-    keywords:
-      'electricista matriculado escobar, electricista matriculado zona norte, matricula de electricista, instalaciones electricas habilitadas garin, electricista certificado pilar, profesional electricidad buenos aires',
-    intro:
-      'Contratar un electricista matriculado es la diferencia entre una instalación segura y un riesgo que te puede costar un siniestro o una habilitación frenada. En ElectroPower trabajamos con profesionales matriculados, materiales certificados y documentación para seguros, habilitaciones y auditorías.',
-    bullets: [
-      'Profesionales matriculados',
-      'Cumplimiento de la norma AEA 90364',
-      'Documentación para habilitaciones',
-      'Mediciones y certificados por escrito',
-    ],
-    areas: [
-      { slug: 'electricista-en-escobar', label: 'Escobar' },
-      { slug: 'electricista-en-garin', label: 'Garín' },
-      { slug: 'electricista-en-matheu', label: 'Matheu' },
-      { slug: 'electricista-en-belen-de-escobar', label: 'Belén de Escobar' },
-      { slug: 'electricista-en-ingeniero-maschwitz', label: 'Ing. Maschwitz' },
-      { slug: 'electricista-en-pilar', label: 'Pilar' },
-      { slug: 'electricista-en-campana', label: 'Campana' },
-      { slug: 'electricista-en-tigre', label: 'Tigre y Nordelta' },
-      { slug: 'electricista-zona-norte', label: 'Zona norte completa' },
-    ],
-    servicios: [
-      {
-        href: '/servicios/instalaciones-electricas',
-        nombre: 'Instalaciones certificadas',
-        descripcion: 'Obras ejecutadas bajo norma AEA 90364 con verificación final.',
-      },
-      {
-        href: '/servicios/media-tension',
-        nombre: 'Media tensión',
-        descripcion: 'Líneas 13,2 kV y 33 kV y subestaciones con personal habilitado.',
-      },
-      {
-        href: '/servicios/transformadores',
-        nombre: 'Transformadores',
-        descripcion: 'Instalación, pruebas y certificación de equipos de potencia.',
-      },
-      {
-        href: '/servicios/venta-materiales',
-        nombre: 'Materiales certificados',
-        descripcion: 'Cables, protecciones y accesorios con garantía de origen.',
-      },
-    ],
-    faq: [
-      {
-        q: '¿Qué significa que un electricista sea matriculado?',
-        a: 'Que está inscripto y habilitado por el organismo que regula la profesión en su jurisdicción, y que puede firmar y hacerse responsable técnicamente por los trabajos que ejecuta.',
-      },
-      {
-        q: '¿Cómo puedo verificar la matrícula de un electricista?',
-        a: 'Podés pedir el número de matrícula y constancia de inscripción, y verificar el registro ante el colegio o ente habilitante de tu municipio o provincia.',
-      },
-      {
-        q: '¿Cuándo es obligatorio contratar a un matriculado?',
-        a: 'Siempre que se ejecute una instalación nueva, una ampliación o un trabajo que requiera habilitación, conexión de medidor o certificación para un seguro o una inspección.',
-      },
-      {
-        q: '¿La matrícula aplica igual a industrias y media tensión?',
-        a: 'Para media tensión se requiere personal con habilitación específica para alta tensión. En plantas coordinamos todo: la obra, los permisos con la distribuidora y la documentación.',
-      },
-      {
-        q: '¿Emiten certificados e informes?',
-        a: 'Sí, entregamos por escrito protocolos de prueba, mediciones de puesta a tierra, esquemas unifilares y el registro de la instalación, listos para seguros y auditorías.',
-      },
-    ],
-    cta: '¿Necesitás un electricista matriculado para tu obra?',
   },
 ];
 

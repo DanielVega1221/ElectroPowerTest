@@ -1,6 +1,8 @@
-// NOTA: los casos, cifras y testimonios de estos posts son DATOS MOCK de ejemplo para
-// mostrarle al cliente el nivel de contenido esperado. Cada dato a reemplazar o validar
-// está marcado abajo con un comentario "TODO" y listado en el campo `pendientes` del post.
+import { CONFIG } from '../config.js';
+
+// NOTA INTERNA: no publicar casos, testimonios ni cifras de clientes sin autorización.
+// Lo que queda marcado con "TODO" son datos operativos a confirmar con el cliente
+// (precios, frecuencias, localidades); no se renderizan en el sitio.
 export const POSTS = [
   {
     slug: 'grupos-electrogenos-electropower-grupo-galan',
@@ -16,7 +18,7 @@ export const POSTS = [
     seoTitle:
       'Grupos Electrógenos 7 a 500 kVA | ElectroPower + Grupo Galán',
     seoDescription:
-      'ElectroPower y Grupo Galán unen fuerzas para comercializar, instalar y mantener grupos electrógenos domiciliarios e industriales de 7 a 500 kVA en toda la Argentina.',
+      'ElectroPower y Grupo Galán unen fuerzas para vender, instalar y mantener grupos electrógenos domiciliarios e industriales de 7 a 500 kVA en Argentina.',
     contenido: [
       {
         tipo: 'parrafo',
@@ -43,7 +45,7 @@ export const POSTS = [
       {
         tipo: 'parrafo',
         texto:
-          'La unión de ambas empresas representa un paso firme hacia la consolidación de un servicio energético confiable, con cobertura integral y atención adaptada a cada necesidad, garantizando calidad, compromiso y respaldo técnico en cada proyecto.',
+          'La unión de ambas empresas representa un paso firme hacia la consolidación de un servicio energético confiable, con cobertura integral y atención adaptada a cada necesidad, con calidad, compromiso y respaldo técnico en cada proyecto.',
       },
       {
         tipo: 'enlace',
@@ -281,9 +283,9 @@ export const POSTS = [
     destacado: false,
     extracto:
       'Qué exige la Norma AEA 90364 en una instalación eléctrica industrial: protecciones, puesta a tierra, dimensionamiento de conductores y documentación. La base de toda habilitación.',
-    seoTitle: 'Norma AEA 90364: Qué Exige una Instalación Eléctrica Industrial',
+    seoTitle: 'Norma AEA 90364: Qué Exige una Instalación Industrial',
     seoDescription:
-      'Qué exige la Norma AEA 90364 en una instalación industrial: protecciones, puesta a tierra, conductores y documentación. ElectroPower, zona norte de Buenos Aires.',
+      'Qué exige la Norma AEA 90364 en una instalación industrial: protecciones, puesta a tierra, conductores y documentación. ElectroPower, zona norte.',
     keywords:
       'norma aea 90364, reglamentacion electrica argentina, instalacion electrica industrial, puesta a tierra industrial, verificacion instalacion electrica',
     contenido: [
@@ -303,7 +305,7 @@ export const POSTS = [
         titulo: 'Los 6 puntos que más se observan en una inspección:',
         items: [
           'Coordinación de protecciones: que la protección de aguas abajo actúe antes que la de aguas arriba',
-          'Puesta a tierra con medición certificada y continuidad verificada en todas las masas',
+          'Puesta a tierra con medición registrada y continuidad verificada en todas las masas',
           'Dimensionamiento de conductores por corriente admisible y por caída de tensión',
           'Protección diferencial acorde al tipo de carga y a la corriente de fuga esperada',
           'Tableros rotulados, con circuitos identificados y esquema unifilar actualizado',
@@ -317,9 +319,8 @@ export const POSTS = [
       },
       {
         tipo: 'parrafo',
-        // TODO: reemplazar por un caso real (rubro, localidad, hallazgo, horas y sector).
         texto:
-          'En una planta metalúrgica de Garín, el relevamiento detectó dos conductores de alimentación con aislación degradada y protecciones descoordinadas. Se corrigió en un corte coordinado de 6 horas sin frenar la línea de producción. El informe quedó como respaldo para la auditoría de la aseguradora.',
+          'El cierre de una auditoría no es una lista de defectos: es un informe con hallazgos priorizados por riesgo, mediciones de respaldo y un plan de adecuación por etapas. Ese documento es el que permite discutir inversiones con gerencia y el que respalda la instalación ante una aseguradora.',
       },
       {
         tipo: 'faq',
@@ -336,9 +337,9 @@ export const POSTS = [
               'Depende del tipo de planta y de su régimen de trabajo. Como referencia, un plan preventivo anual con termografía y medición de puesta a tierra cubre la mayoría de los casos; en procesos críticos o con turnos continuos conviene cada seis meses.',
           },
           {
-            pregunta: '¿La habilitación exige un electricista matriculado?',
+            pregunta: '¿La habilitación exige un instalador habilitado?',
             respuesta:
-              'Sí. Tanto la habilitación municipal como la conexión definitiva ante la distribuidora requieren instalador o electricista matriculado y la documentación técnica del trabajo.',
+              'Sí. Tanto la habilitación municipal como la conexión definitiva ante la distribuidora requieren un instalador habilitado y la documentación técnica del trabajo.',
           },
           {
             pregunta: '¿Qué pasa si mi planta no cumple la norma?',
@@ -359,7 +360,6 @@ export const POSTS = [
       },
     ],
     pendientes: [
-      'Rubro y localidad reales del caso de éxito citado (con autorización del cliente)',
       'Cantidad típica de observaciones por planta y tiempos de adecuación según sus registros',
       'Definir si publican el modelo de protocolo o planilla de medición que usan',
       'Aclarar si ofrecen la verificación anual como servicio abonado',
@@ -378,7 +378,7 @@ export const POSTS = [
       'Cómo elegir un grupo electrógeno a gas sin comprar de más ni quedarte corto: carga simultánea, arranque, transferencia automática y consumo por hora.',
     seoTitle: 'Grupos Electrógenos a Gas: Cómo Elegir la Potencia Correcta',
     seoDescription:
-      'Guía para elegir un grupo electrógeno a gas: diferencia entre kVA y kW, carga real, arranque, transferencia automática y mantenimiento. ElectroPower + Grupo Galán.',
+      'Guía para elegir un grupo electrógeno a gas: diferencia entre kVA y kW, carga real, arranque, transferencia automática y mantenimiento.',
     keywords:
       'grupo electrogeno a gas, elegir grupo electrogeno, grupo electrogeno para empresa, generador industrial a gas, tablero de transferencia automatica, kva y kw',
     contenido: [
@@ -468,9 +468,9 @@ export const POSTS = [
     destacado: false,
     extracto:
       'Cómo se resuelve la ampliación de potencia de una planta industrial: relevamiento de cargas, factibilidad, transformador propio y tendido de media tensión en 13,2 kV o 33 kV.',
-    seoTitle: 'Ampliación de Potencia Industrial: Transformador y Media Tensión',
+    seoTitle: 'Ampliación de Potencia Industrial: Transformador y MT',
     seoDescription:
-      'Guía para ampliar la potencia eléctrica de una fábrica: relevamiento de cargas, factibilidad, transformador propio y media tensión de 13,2 kV o 33 kV en zona norte.',
+      'Guía para ampliar la potencia de una fábrica: relevamiento de cargas, factibilidad, transformador propio y media tensión de 13,2 kV o 33 kV.',
     keywords:
       'ampliacion potencia industrial, transformador para industria, media tension fabrica, factibilidad electrica industrial, subestacion transformadora, suministro electrico planta',
     contenido: [
@@ -500,13 +500,12 @@ export const POSTS = [
       {
         tipo: 'parrafo',
         texto:
-          'La media tensión cambia el proyecto: requiere celdas de entrada, transformador, protecciones de MT, coordinación con la distribuidora para los operativos de corte y personal habilitado para operar. Nada de eso se improvisa, y los tiempos de la distribuidora son parte del plan, no una sorpresa.',
+          'La media tensión cambia el proyecto: requiere celdas de entrada, transformador, protecciones de MT, coordinación con la distribuidora para los operativos de corte y equipo con experiencia para operar. Nada de eso se improvisa, y los tiempos de la distribuidora son parte del plan, no una sorpresa.',
       },
       {
         tipo: 'parrafo',
-        // TODO: confirmar caso real (rubro, localidad, kVA/kV, día del corte y resultado).
         texto:
-          'En una planta de autopartes en Escobar la ampliación se resolvió con un transformador de 630 kVA y un tramo de media tensión de 13,2 kV. El corte se coordinó un domingo para no frenar producción y la nueva línea arrancó sin paradas.',
+          'El dimensionamiento no se elige por catálogo: sale de las cargas actuales, de la potencia de arranque de los equipos y de la proyección de crecimiento. Un transformador chico obliga a ampliar de nuevo; uno sobredimensionado encarece la inversión y las pérdidas. El punto medio lo define el relevamiento, no la costumbre.',
       },
       {
         tipo: 'faq',
@@ -551,7 +550,6 @@ export const POSTS = [
       },
     ],
     pendientes: [
-      'Caso real de ampliación industrial: rubro, localidad, kVA del transformador y kV de la línea (con autorización)',
       'Rango de plazos reales de factibilidad según su experiencia',
       'Potencia máxima que suelen resolver en baja tensión antes de pasar a media tensión',
     ],
@@ -593,7 +591,7 @@ export const POSTS = [
           'Pilar y medidor: nuevo, reubicación o adecuación',
           'Puesta a tierra: jabalina, conductor y medición',
           'Obra civil: canalizaciones, aperturas y cierres',
-          'Trámites y documentación: factibilidad y certificaciones, si aplican',
+          'Trámites y documentación: factibilidad y habilitaciones, si aplican',
         ],
       },
       {
@@ -603,9 +601,8 @@ export const POSTS = [
       },
       {
         tipo: 'parrafo',
-        // TODO: reemplazar por la tabla de precios vigente de ElectroPower (por punto, tablero completo y puesta a tierra).
         texto:
-          'En 2026 los valores siguen moviéndose con los materiales, por eso publicamos rangos de referencia y ajustamos con el presupuesto del día. Como orientación, un punto de instalación nuevo parte de $45.000 y un tablero completo con protecciones y medición de puesta a tierra se ubica desde $480.000.',
+          'Los valores se mueven con los materiales y con el alcance de cada trabajo, por eso no publicamos un número fijo: el presupuesto se arma con el relevamiento. Lo que sí se puede comparar es la estructura: cuántos puntos, qué materiales, si incluye tablero, puesta a tierra, medición y documentación.',
       },
       {
         tipo: 'faq',
@@ -619,12 +616,12 @@ export const POSTS = [
           {
             pregunta: '¿Por qué dos electricistas cobran distinto por lo mismo?',
             respuesta:
-              'Porque lo mismo no siempre es lo mismo: cambian los materiales, el tiempo, si hay certificación y si el trabajo incluye medición de puesta a tierra y documentación. Compará alcance, no solo el número final.',
+              'Porque lo mismo no siempre es lo mismo: cambian los materiales, el tiempo, la documentación incluida y si el trabajo contempla medición de puesta a tierra. Compará alcance, no solo el número final.',
           },
           {
             pregunta: '¿El presupuesto incluye los materiales?',
             respuesta:
-              'Depende del acuerdo. Podemos cotizar solo mano de obra, si el cliente aporta los materiales, o llave en mano con materiales provistos por nosotros. En el segundo caso el precio es más previsible y hay una sola garantía.',
+              'Depende del acuerdo. Podemos cotizar solo mano de obra, si el cliente aporta los materiales, o llave en mano con materiales provistos por nosotros. En el segundo caso el precio es más previsible y hay un solo responsable.',
           },
           {
             pregunta: '¿Se puede pagar en etapas?',
@@ -692,9 +689,8 @@ export const POSTS = [
       },
       {
         tipo: 'parrafo',
-        // TODO: validar localidades y el porcentaje/frecuencia con registros propios.
         texto:
-          'En relevamientos de viviendas y comercios de Escobar y Garín es frecuente encontrar jabalinas enterradas pero nunca medidas, o conductores de tierra cortados en alguna reforma. En más de la mitad de los casos relevados la jabalina estaba sin medir o con la continuidad interrumpida. La solución es medir, reparar la continuidad y dejar registro.',
+          'En viviendas y comercios de la zona es habitual encontrar jabalinas enterradas pero nunca medidas, o conductores de tierra cortados en alguna reforma. La solución es medir, reparar la continuidad y dejar registro.',
       },
       {
         tipo: 'faq',
@@ -770,7 +766,7 @@ export const POSTS = [
           'Mirá el medidor y la llave de entrada: su tipo indica el esquema',
           'Revisá si hay equipos trifásicos funcionando (motores, aires de gran porte)',
           'Consultá la factura: el tipo de tarifa y la potencia orientan',
-          'Ante la duda, que un electricista matriculado lo mida con pinza y multímetro',
+          'Ante la duda, que un electricista habilitado lo mida con pinza y multímetro',
         ],
       },
       {
@@ -833,7 +829,7 @@ export const POSTS = [
       'Paso a paso para distinguir un corte de red, un problema en el pilar o una falla interna, y saber cuándo conviene llamar en vez de insistir con la térmica.',
     seoTitle: 'Se Cortó la Luz en Casa: ¿Es la Red o tu Instalación?',
     seoDescription:
-      'Cómo saber si un corte de luz es de la red o de tu instalación: revisá vecinos, tablero y pilar con este checklist. Cuándo llamar a un electricista en zona norte.',
+      'Cómo saber si un corte de luz es de la red o de tu instalación: revisá vecinos, tablero y pilar. Cuándo llamar a un electricista en zona norte.',
     keywords:
       'se corto la luz, corte de luz en casa, sin luz en casa, luz cortada solo en mi casa, termica que salta, problema en el pilar',
     contenido: [
@@ -868,7 +864,7 @@ export const POSTS = [
       {
         tipo: 'parrafo',
         texto:
-          'Si el corte es de red, la gestión es de la distribuidora y conviene reportarlo. Si el problema es interno y no se resuelve desconectando una carga, un electricista matriculado lo diagnostica en la visita y evita que un intento casero termine en un siniestro.',
+          'Si el corte es de red, la gestión es de la distribuidora y conviene reportarlo. Si el problema es interno y no se resuelve desconectando una carga, un electricista habilitado lo diagnostica en la visita y evita que un intento casero termine en un siniestro.',
       },
       {
         tipo: 'faq',
@@ -898,8 +894,7 @@ export const POSTS = [
       },
       {
         tipo: 'enlace',
-        // TODO: Consultar si el número de WhatsApp y mensaje predeterminado deben configurarse con variables de entorno
-        url: 'https://wa.me/5491163521258?text=Hola%2C%20tengo%20un%20corte%20de%20luz%20en%20casa%20y%20necesito%20asistencia.',
+        url: `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=Hola%2C%20tengo%20un%20corte%20de%20luz%20en%20casa%20y%20necesito%20asistencia.`,
         texto: 'Escribir para asistencia por corte de luz',
       },
       {
@@ -925,7 +920,7 @@ export const POSTS = [
     destacado: false,
     extracto:
       'Cómo ampliar la potencia eléctrica contratada ante EDENOR o EDESUR: factibilidad, cambio de medidor o pilar, documentación y tiempos estimados.',
-    seoTitle: 'Ampliar Potencia con EDENOR o EDESUR: Cuánto Tarda y Cómo Pedirla',
+    seoTitle: 'Ampliar Potencia con EDENOR o EDESUR: Cuánto Tarda',
     seoDescription:
       'Guía para ampliar la potencia contratada ante EDENOR o EDESUR: factibilidad, cambio de medidor o pilar, documentación y tiempos estimados en zona norte.',
     keywords:
@@ -949,7 +944,7 @@ export const POSTS = [
           'Relevar la potencia nueva que necesitás y con qué cargas reales',
           'Presentar la factibilidad ante la distribuidora en tu punto de suministro',
           'Aprobación técnica y condiciones de obra de la distribuidora',
-          'Adecuar pilar, cableado y medidor con instalador matriculado',
+          'Adecuar pilar, cableado y medidor con instalador habilitado',
           'Inspección de la distribuidora y activación del nuevo servicio',
           'Verificar el nuevo valor contratado en la factura',
         ],
@@ -976,7 +971,7 @@ export const POSTS = [
           {
             pregunta: '¿Puedo ampliar la potencia yo mismo?',
             respuesta:
-              'No. La instalación y el cambio de medidor los debe hacer un electricista o instalador matriculado, y la conexión final la habilita la distribuidora previa inspección.',
+              'No. La instalación y el cambio de medidor los debe hacer un electricista o instalador habilitado, y la conexión final la habilita la distribuidora previa inspección.',
           },
           {
             pregunta: '¿Qué pasa si consumo más de lo contratado?',
@@ -1020,7 +1015,7 @@ export const POSTS = [
       'Termografía, torque de conexiones, protecciones y puesta a tierra: el plan preventivo que evita paradas y sirve como respaldo para el seguro y las auditorías.',
     seoTitle: 'Mantenimiento Eléctrico Preventivo para PYMES',
     seoDescription:
-      'Por qué conviene el mantenimiento eléctrico preventivo en PYMES: termografía, torque, protecciones, puesta a tierra e informes técnicos. ElectroPower, zona norte.',
+      'Por qué conviene el mantenimiento eléctrico preventivo en PYMES: termografía, torque, protecciones e informes técnicos. ElectroPower, zona norte.',
     keywords:
       'mantenimiento electrico preventivo pymes, termografia electrica, plan mantenimiento electrico, auditoria electrica planta, mantenimiento tableros',
     contenido: [
@@ -1055,9 +1050,8 @@ export const POSTS = [
       },
       {
         tipo: 'parrafo',
-        // TODO: reemplazar por un caso real (rubro, localidad, hallazgo, horas y resultado).
         texto:
-          'En un supermercado mayorista de Escobar el plan detectó un borne flojo y una protección subdimensionada antes del pico de temporada. Se corrigió en 3 horas fuera del horario de atención y se evitó un corte en plena venta.',
+          'El valor del mantenimiento preventivo está en encontrar el hallazgo antes de que se convierta en parada: un borne flojo, una protección mal calibrada o una conexión que levanta temperatura. Detectarlo en una visita programada cuesta una fracción de lo que cuesta reparar el tablero quemado y reprogramar la producción.',
       },
       {
         tipo: 'faq',
@@ -1094,7 +1088,6 @@ export const POSTS = [
     pendientes: [
       'Frecuencia y alcance exactos que ofrecen, con precios del plan',
       'Herramientas con las que trabajan (marca de cámara termográfica y telurómetro)',
-      'Caso real con hallazgo y resultado medible',
     ],
   },
   {
@@ -1190,8 +1183,8 @@ export const POSTS = [
       },
       {
         tipo: 'enlace',
-        url: '/electricista-matriculado',
-        texto: '¿Por qué conviene contratar un electricista matriculado?',
+        url: '/servicios/instalaciones-electricas',
+        texto: 'Conocer el servicio de instalaciones eléctricas',
       },
     ],
     pendientes: [
@@ -1201,131 +1194,36 @@ export const POSTS = [
     ],
   },
   {
-    slug: 'electricista-matriculado-por-que-confiar',
-    titulo: 'Electricista matriculado: por qué conviene confiar en un profesional con matrícula',
-    subtitulo:
-      'La matrícula no es solo un papel: es la garantía de que la instalación cumple las normas y de que hay un responsable detrás del trabajo. Te explicamos la diferencia.',
-    fecha: '2026-08-16',
-    tipo: 'consejo',
-    categoria: 'Profesionalismo',
-    destacado: false,
-    extracto:
-      'Qué implica la matrícula de un electricista, por qué protege tu propiedad y a tu familia, y cómo un servicio matriculado evita los riesgos del trabajo informal.',
-    seoTitle: 'Electricista Matriculado: Por Qué Conviene Contratar a Uno',
-    seoDescription:
-      'La matrícula garantiza instalaciones que cumplen normas, trabajo seguro y un responsable al que reclamar. Por qué conviene un electricista matriculado en zona norte.',
-    keywords:
-      'electricista matriculado, matricula electricista, instalacion electrica habilitada, electricista matriculado escobar, normativa electrica argentina',
-    contenido: [
-      {
-        tipo: 'parrafo',
-        texto:
-          'Un trabajo eléctrico informal rara vez se ve hasta que falla. La matrícula es la diferencia entre quedó andando y quedó bien, documentado y en condiciones de responder si algo pasa.',
-        fuerte: true,
-      },
-      {
-        tipo: 'parrafo',
-        texto:
-          'La electricidad no perdona el más o menos. Un cable de sección insuficiente, una protección mal elegida o una puesta a tierra inexistente pueden funcionar durante meses y fallar justo cuando hay más carga. La matrícula acredita formación, conocimiento de la normativa y responsabilidad legal por el trabajo.',
-      },
-      {
-        tipo: 'listado',
-        titulo: 'Lo que cambia con un matriculado:',
-        items: [
-          'Cumplimiento de la reglamentación eléctrica vigente (AEA 90364)',
-          'Materiales certificados y dimensionamiento correcto',
-          'Medición y protocolo de puesta a tierra',
-          'Documentación válida para la habilitación y para el seguro',
-          'Responsabilidad profesional ante una falla o un siniestro',
-          'Garantía sobre el trabajo, no solo quedó andando',
-        ],
-      },
-      {
-        tipo: 'parrafo',
-        texto:
-          'Hay un costo invisible del trabajo informal: el riesgo de perder la cobertura del seguro, la dificultad para habilitar y el peligro para las personas. En una instalación que hace dudar, un matriculado no adivina: mide, verifica y documenta.',
-      },
-      {
-        tipo: 'faq',
-        titulo: 'Preguntas frecuentes sobre matrícula',
-        items: [
-          {
-            pregunta: '¿Qué significa que un electricista esté matriculado?',
-            respuesta:
-              'Que está habilitado para ejecutar y firmar instalaciones eléctricas conforme a la reglamentación, con respaldo profesional. La matrícula acredita idoneidad y responsabilidad sobre el trabajo.',
-          },
-          {
-            pregunta: '¿La aseguradora puede rechazar un siniestro por una instalación no matriculada?',
-            respuesta:
-              'Puede cuestionar la cobertura si la instalación no cumple la normativa. Tener los trabajos documentados y firmados por un matriculado es la mejor defensa ante un siniestro.',
-          },
-          {
-            pregunta: '¿El presupuesto de un matriculado es más caro?',
-            respuesta:
-              'No necesariamente, y aun si lo fuera, incluye alcance, materiales correctos y documentación. Comparalo contra el costo de un siniestro o de rehacer el trabajo.',
-          },
-          {
-            pregunta: '¿Necesito un matriculado para un trabajo chico?',
-            respuesta:
-              'Para cualquier tarea que intervenga la instalación fija, sí conviene. Tareas menores y seguras pueden no requerirlo, pero ante la duda la respuesta es que lo revise un matriculado.',
-          },
-        ],
-      },
-      {
-        tipo: 'enlace',
-        url: '/electricista-matriculado',
-        texto: 'Conocer el servicio de electricista matriculado en Escobar y Zona Norte',
-      },
-      {
-        tipo: 'enlace',
-        url: '/electricista-en-garin',
-        texto: 'Instalaciones eléctricas matriculadas en Garín',
-      },
-      {
-        tipo: 'enlace',
-        url: '/presupuesto',
-        texto: 'Pedir un presupuesto con un electricista matriculado',
-      },
-    ],
-    pendientes: [
-      'Número de matrícula de la empresa y de los profesionales, para publicar',
-      'Organismo que la emite (COPIME u otro)',
-      'Definir si muestran certificados de obra anonimizados como ejemplo',
-    ],
-  },
-  {
     slug: 'electropower-ampliacion-electrica-planta-industrial',
-    titulo: 'ElectroPower amplió la potencia eléctrica de una planta industrial en zona norte',
+    titulo: 'Ampliación eléctrica de una planta industrial: cómo se planifica paso a paso',
     subtitulo:
-      'Un caso de ampliación con transformador y media tensión, ejecutado sin detener la producción.',
+      'Relevamiento, factibilidad, transformador y media tensión: el orden de un proyecto que no debería frenar la producción.',
     fecha: '2026-09-10',
     tipo: 'novedad',
     categoria: 'Obras',
     destacado: false,
     extracto:
-      'ElectroPower ejecutó la ampliación de potencia de una planta industrial: relevamiento, factibilidad, transformador y puesta en marcha, con cortes coordinados fuera de producción.',
-    seoTitle: 'Caso de Éxito: Ampliación Eléctrica de una Planta Industrial',
+      'Cómo se planifica una ampliación de potencia industrial: relevamiento de cargas, factibilidad con la distribuidora, transformador, media tensión y puesta en marcha por etapas.',
+    seoTitle: 'Ampliación Eléctrica Industrial: Cómo Planificarla',
     seoDescription:
-      'ElectroPower ejecutó la ampliación de potencia de una planta industrial en zona norte: relevamiento, factibilidad, transformador y media tensión, sin frenar la producción.',
+      'Relevamiento, factibilidad, transformador y media tensión: los pasos para planificar una ampliación eléctrica industrial sin frenar la producción.',
     keywords:
-      'caso de exito ampliacion industrial, obra electrica industrial zona norte, transformador planta, media tension obra, electropower',
+      'ampliacion electrica industrial, ampliacion de potencia planta, transformador industrial, media tension, factibilidad distribuidora, electropower',
     contenido: [
       {
         tipo: 'parrafo',
-        // TODO: confirmar localidad/parque y nombre o rubro del cliente.
         texto:
-          'ElectroPower estuvo a cargo de la ampliación de potencia eléctrica de una planta industrial en Garín, en el Parque Industrial, un proyecto que requirió relevamiento de cargas, gestión de factibilidad, montaje de transformador y puesta en marcha sin detener la producción.',
+          'Cuando una planta necesita más potencia, el proyecto empieza antes de comprar un transformador: empieza con un relevamiento de cargas y con la factibilidad del punto de suministro. Ese orden evita comprar equipo que después no se puede conectar.',
         fuerte: true,
       },
       {
         tipo: 'parrafo',
-        // TODO: confirmar esquema técnico real (kVA del transformador y kV/alcance de la media tensión).
         texto:
-          'El punto de partida fue una instalación que había llegado a su límite. Con un relevamiento de cargas y potencia de arranque se dimensionó la nueva capacidad y se definió el esquema: un transformador de 630 kVA y un tramo de media tensión de 13,2 kV.',
+          'El relevamiento define la demanda actual y la proyectada, las cargas de arranque, la capacidad de los tableros y el estado de la puesta a tierra. Con esos datos se define si alcanza con reforzar la alimentación en baja tensión o si el proyecto necesita transformador y media tensión.',
       },
       {
         tipo: 'listado',
-        titulo: 'El trabajo incluyó:',
+        titulo: 'Las etapas del proyecto:',
         items: [
           'Relevamiento y mediciones de la instalación existente',
           'Gestión de factibilidad y coordinación con la distribuidora',
@@ -1336,9 +1234,8 @@ export const POSTS = [
       },
       {
         tipo: 'parrafo',
-        // TODO: reemplazar por el resultado real y medible de la obra.
         texto:
-          'Los cortes se coordinaron en ventanas de baja actividad, de modo que la planta nunca detuvo su operación. La nueva línea quedó operativa y el cliente sumó dos máquinas sin nuevas interrupciones.',
+          'Los cortes se planifican en ventanas de baja actividad y se coordinan con la distribuidora. La obra avanza por etapas para que la planta mantenga su operación y cada parte quede probada antes de pasar a la siguiente.',
       },
       {
         tipo: 'parrafo',
@@ -1356,46 +1253,38 @@ export const POSTS = [
         texto: 'Leer la guía: ampliación de potencia industrial, transformador y media tensión',
       },
     ],
-    pendientes: [
-      'Nombre o rubro del cliente y autorización para mencionarlo',
-      'Localidad, kVA del transformador y kV de la línea',
-      'Síntoma inicial y resultado concreto, con cifras',
-      'Fotos de obra, si autorizan',
-      'Fecha exacta de ejecución',
-    ],
   },
   {
     slug: 'electropower-contrato-mantenimiento-electrico',
-    titulo: 'ElectroPower firma un contrato de mantenimiento eléctrico con una empresa de primera línea',
+    titulo: 'Contrato de mantenimiento eléctrico: qué debe incluir antes de firmar',
     subtitulo:
-      'El acuerdo cubre el mantenimiento preventivo programado de sus instalaciones y la atención de urgencias con guardia 24 horas.',
+      'Alcance, frecuencia, informes y respuesta ante urgencias: los puntos que definen si el contrato sirve o solo suma un papel.',
     fecha: '2026-09-15',
     tipo: 'novedad',
-    categoria: 'Alianzas',
+    categoria: 'Técnico',
     destacado: false,
     extracto:
-      'ElectroPower firmó un contrato anual de mantenimiento eléctrico preventivo y urgencias 24 horas para las instalaciones de una empresa de primera línea, con informes técnicos para auditorías.',
-    seoTitle: 'Nuevo Contrato de Mantenimiento Eléctrico | ElectroPower',
+      'Qué debe incluir un contrato de mantenimiento eléctrico: alcance, frecuencia, informes técnicos, guardia y criterios para comparar propuestas.',
+    seoTitle: 'Contrato de Mantenimiento Eléctrico: Qué Debe Incluir',
     seoDescription:
-      'ElectroPower firmó un contrato anual de mantenimiento eléctrico preventivo y urgencias 24 horas con una empresa de primera línea, con informes técnicos para auditorías.',
+      'Alcance, frecuencia, informes y guardia: los puntos clave de un contrato de mantenimiento eléctrico y cómo comparar propuestas.',
     keywords:
-      'contrato mantenimiento electrico, mantenimiento preventivo empresa, guardia 24 horas electricista, proveedor electrico zona norte, electropower',
+      'contrato mantenimiento electrico, mantenimiento preventivo industrial, guardia electricista, plan mantenimiento planta, electropower',
     contenido: [
       {
         tipo: 'parrafo',
-        // TODO: definir si se publica el nombre real del cliente o se mantiene como empresa de primera línea; confirmar el sector.
         texto:
-          'ElectroPower firmó un contrato anual de mantenimiento eléctrico para las instalaciones de una empresa de primera línea del sector logístico, con un plan de mantenimiento preventivo programado y atención de urgencias con guardia 24 horas.',
+          'Un contrato de mantenimiento eléctrico se define por lo que incluye: qué instalaciones cubre, con qué frecuencia, qué se entrega en cada visita y cómo se responde ante una urgencia. Sin ese detalle, el contrato no se puede comparar ni auditar.',
         fuerte: true,
       },
       {
         tipo: 'parrafo',
         texto:
-          'El acuerdo incluye inspección termográfica periódica, ajuste y torque de conexiones, verificación de protecciones, medición de puesta a tierra y un informe técnico con hallazgos y prioridades en cada intervención. El objetivo es que las fallas se detecten antes de convertirse en paradas.',
+          'El alcance debe enumerar tableros, líneas, transformadores y puesta a tierra, y también dejar claro qué queda afuera. Un contrato que dice “mantenimiento general” sin listar equipos deja la discusión para el momento de la falla.',
       },
       {
         tipo: 'listado',
-        titulo: 'Qué cubre el contrato:',
+        titulo: 'Qué conviene que incluya:',
         items: [
           'Mantenimiento preventivo con frecuencia programada',
           'Inspección termográfica y mediciones eléctricas',
@@ -1407,9 +1296,8 @@ export const POSTS = [
       },
       {
         tipo: 'parrafo',
-        // TODO: reemplazar por un testimonio real autorizado, o quitar la cita.
         texto:
-          'Para ElectroPower, este tipo de acuerdos representan la evolución natural de nuestro servicio: pasar de resolver urgencias a prevenirlas, con el mismo equipo matriculado y la misma disponibilidad. "Necesitábamos dejar de apagar incendios y tener un plan; hoy tenemos las mediciones y los informes al día", resume el responsable de mantenimiento de la empresa.',
+          'Los informes son la parte que permite auditar el servicio: qué se midió, qué se encontró y qué se corrigió. Sin registro, el mantenimiento se vuelve una visita que nadie puede evaluar. Pedí el modelo de informe antes de firmar y verificá que incluya mediciones, hallazgos y prioridades.',
       },
       {
         tipo: 'parrafo',
@@ -1427,12 +1315,472 @@ export const POSTS = [
         texto: 'Solicitar una propuesta de mantenimiento',
       },
     ],
+  },
+  {
+    slug: 'costo-instalacion-electrica-industrial',
+    titulo: '¿Cuánto cuesta una instalación eléctrica industrial?',
+    subtitulo:
+      'El precio no se explica por los metros: se explica por las cargas, la documentación y el costo de detener la producción. Esto es lo que tenés que comparar.',
+    fecha: '2026-11-10',
+    tipo: 'consejo',
+    categoria: 'Técnico',
+    destacado: false,
+    extracto:
+      'Qué define el costo de una instalación eléctrica industrial y cómo comparar presupuestos sin confundir alcance con precio: cargas, tableros, media tensión y documentación.',
+    seoTitle: 'Cuánto Cuesta una Instalación Eléctrica Industrial',
+    seoDescription:
+      'Qué define el costo de una instalación eléctrica industrial: cargas, tableros, media tensión, documentación y tiempos de obra. Cómo comparar presupuestos.',
+    keywords:
+      'costo instalacion electrica industrial, precio instalacion industrial, cuanto cuesta instalacion electrica planta, presupuesto electrico industrial, instalacion electrica fabrica',
+    contenido: [
+      {
+        tipo: 'parrafo',
+        texto:
+          'Una instalación industrial no se cotiza por punto como una vivienda. Se cotiza por alcance: potencia, cantidad de tableros, tipo de alimentación, documentación y el costo de trabajar sin detener la planta.',
+        fuerte: true,
+      },
+      {
+        tipo: 'parrafo',
+        texto:
+          'Dos presupuestos pueden parecer iguales y no serlo. Si uno incluye relevamiento, planos, coordinación de protecciones, medición de puesta a tierra y protocolos, y el otro solo mano de obra y materiales, la diferencia de precio no es caro o barato: es distinto alcance.',
+      },
+      {
+        tipo: 'listado',
+        titulo: 'Qué mueve el precio de una obra industrial:',
+        items: [
+          'Potencia y tipo de cargas: no cuesta lo mismo alimentar iluminación que motores con arranque directo o variadores',
+          'Punto de suministro: baja tensión, transformador propio o media tensión en 13,2 kV o 33 kV',
+          'Cantidad y complejidad de tableros: general, distribución, fuerza motriz, transferencia y control',
+          'Conductores y canalizaciones: sección, recorrido, bandejas, cañerías y soportes',
+          'Puesta a tierra y protecciones: jabalinas, conductores de protección y coordinación de curvas',
+          'Documentación y habilitación: planos conformes a obra, protocolos y ensayos',
+          'Logística y ventanas de corte: trabajar en marcha, de noche o con la planta detenida tiene otro costo',
+        ],
+      },
+      {
+        tipo: 'parrafo',
+        texto:
+          'El error más caro es comparar el número final sin leer el alcance. Una instalación industrial que no queda documentada puede costar más después, cuando hay que habilitarla, renovar el seguro o explicar una falla.',
+      },
+      {
+        tipo: 'listado',
+        titulo: 'Cómo leer un presupuesto industrial:',
+        items: [
+          'Alcance por etapa y por sector de la planta',
+          'Materiales con marca, modelo y sección',
+          'Ensayos y mediciones incluidos',
+          'Qué no incluye: obra civil, trámites o materiales aportados por el cliente',
+          'Plazos y condiciones para coordinar cortes',
+          'Documentación que se entrega al final',
+          'Garantía y forma de pago',
+        ],
+      },
+      {
+        tipo: 'parrafo',
+        texto:
+          'Si la planta está en marcha, el cronograma pesa tanto como el precio. Una obra que obliga a parar dos días puede ser más costosa que otra que se ejecuta en cuatro etapas sin detener la producción, aunque el presupuesto inicial sea más alto.',
+      },
+      {
+        tipo: 'faq',
+        titulo: 'Preguntas frecuentes sobre costos industriales',
+        items: [
+          {
+            pregunta: '¿Se puede presupuestar sin visitar la planta?',
+            respuesta:
+              'Se puede hacer una precalificación con planos, fotos y datos de carga, pero el presupuesto firme necesita un relevamiento. La potencia, el estado de los tableros y el acceso cambian el alcance.',
+          },
+          {
+            pregunta: '¿Por qué dos electricistas cotizan tan distinto la misma obra?',
+            respuesta:
+              'Porque el alcance no es el mismo. Compará materiales, ensayos, documentación, plazos y condiciones de corte. El precio sin alcance no sirve para decidir.',
+          },
+          {
+            pregunta: '¿Una instalación industrial incluye media tensión?',
+            respuesta:
+              'Solo si el proyecto la requiere. La mayoría de las obras se resuelven en baja tensión; cuando la potencia o la distancia lo exigen, se suma transformador, celdas y línea de media tensión.',
+          },
+          {
+            pregunta: '¿Cómo se paga una obra industrial?',
+            respuesta:
+              'Lo habitual es un anticipo de materiales y pagos contra avance por etapas. En obras grandes también se separa la ingeniería, el montaje y la puesta en marcha.',
+          },
+        ],
+      },
+      {
+        tipo: 'enlace',
+        url: '/servicios/instalaciones-electricas',
+        texto: 'Conocer el servicio de instalaciones eléctricas industriales',
+      },
+      {
+        tipo: 'enlace',
+        url: '/industria',
+        texto: 'Ver soluciones para plantas y establecimientos',
+      },
+      {
+        tipo: 'enlace',
+        url: '/presupuesto',
+        texto: 'Solicitar un presupuesto para mi planta',
+      },
+    ],
     pendientes: [
-      'Definir si se publica el nombre de la empresa o como empresa de primera línea',
-      'Rubro o sector, cantidad de sedes y tipo de instalaciones',
-      'Alcance exacto del contrato y frecuencia de las visitas',
-      'Autorización para usar logo o testimonio',
-      'Fecha real de firma y duración del contrato',
+      'Definir si se publican rangos de referencia por tipo de obra industrial',
+      'Confirmar qué incluye la garantía de obra en contratos industriales',
+    ],
+  },
+  {
+    slug: 'puesta-en-marcha-media-tension-planta',
+    titulo: 'Puesta en marcha de media tensión: checklist para habilitar una planta',
+    subtitulo:
+      'La obra termina cuando la instalación queda energizada, medida y documentada. Estos son los controles que no se pueden saltear.',
+    fecha: '2026-11-06',
+    tipo: 'consejo',
+    categoria: 'Técnico',
+    destacado: false,
+    extracto:
+      'Checklist de puesta en marcha de una instalación de media tensión: inspección, ensayos, protecciones, coordinación con la distribuidora y documentación.',
+    seoTitle: 'Puesta en Marcha de Media Tensión en una Planta',
+    seoDescription:
+      'Qué controlar antes de energizar media tensión: inspección, ensayos, protecciones, puesta a tierra y documentación para habilitar la planta.',
+    keywords:
+      'puesta en marcha media tension, habilitacion media tension, ensayos subestacion, energizacion planta, checklist media tension, subestacion transformadora',
+    contenido: [
+      {
+        tipo: 'parrafo',
+        texto:
+          'En media tensión, la puesta en marcha no es dar la llave: es una secuencia de verificaciones que empieza antes de energizar y termina con la instalación documentada. Saltear un paso puede dejar una planta habilitada en apariencia y frágil en la práctica.',
+        fuerte: true,
+      },
+      {
+        tipo: 'parrafo',
+        texto:
+          'La puesta en marcha se prepara desde el proyecto. Si las protecciones no están coordinadas, si la puesta a tierra no se midió o si los planos no reflejan lo construido, la energización expone el problema en el peor momento.',
+      },
+      {
+        tipo: 'listado',
+        titulo: 'Controles antes de energizar:',
+        items: [
+          'Inspección visual de celdas, transformador, tableros y canalizaciones',
+          'Torque de conexiones y verificación de puntos de ajuste',
+          'Continuidad de conductores de protección y de la puesta a tierra',
+          'Resistencia de aislación de líneas y equipos',
+          'Relación de transformación y grupo de conexión del transformador',
+          'Ajuste y prueba de protecciones, enclavamientos y señalización',
+          'Verificación de que los planos y el esquema unifilar coinciden con la obra',
+        ],
+      },
+      {
+        tipo: 'listado',
+        titulo: 'Ensayos que dejan respaldo:',
+        items: [
+          'Resistencia de aislación y rigidez dieléctrica según el equipo',
+          'Resistencia de contactos de interruptores y seccionadores',
+          'Medición de puesta a tierra y continuidad de masas',
+          'Prueba funcional de protecciones y transferencias',
+          'Registro de tensiones, corrientes y secuencia de fases',
+        ],
+      },
+      {
+        tipo: 'parrafo',
+        texto:
+          'La coordinación con la distribuidora es parte del trabajo, no un trámite aparte. Los cortes, la conexión definitiva y la inspección tienen fechas que se reservan con anticipación. Si la documentación no está lista, la planta queda energizada pero no habilitada.',
+      },
+      {
+        tipo: 'listado',
+        titulo: 'Documentación de entrega:',
+        items: [
+          'Planos conformes a obra y esquema unifilar actualizado',
+          'Protocolos de medición y ensayos firmados',
+          'Ajustes de protecciones y registro de pruebas',
+          'Manual de operación y recomendaciones de mantenimiento',
+          'Informe de puesta en marcha con hallazgos y pendientes',
+        ],
+      },
+      {
+        tipo: 'faq',
+        titulo: 'Preguntas frecuentes sobre puesta en marcha',
+        items: [
+          {
+            pregunta: '¿Quién puede energizar una instalación de media tensión?',
+            respuesta:
+              'La energización la coordina personal habilitado, junto con la distribuidora cuando corresponde. No es una tarea que se delegue a quien no esté capacitado para operar media tensión.',
+          },
+          {
+            pregunta: '¿Cuánto dura la puesta en marcha?',
+            respuesta:
+              'Depende del tamaño de la instalación y de los ensayos. Una subestación pequeña puede resolverse en una jornada; una planta con varias celdas y transformadores requiere más tiempo y coordinación.',
+          },
+          {
+            pregunta: '¿Se puede hacer con la planta en marcha?',
+            respuesta:
+              'La puesta en marcha de un sector nuevo puede convivir con la producción si se planifican los cortes y se separan las barras. La energización inicial siempre requiere condiciones controladas.',
+          },
+          {
+            pregunta: '¿Qué pasa si falta documentación?',
+            respuesta:
+              'La instalación puede funcionar, pero queda expuesta en una auditoría, un siniestro o una habilitación. La documentación se arma durante la obra; reconstruirla después cuesta más.',
+          },
+        ],
+      },
+      {
+        tipo: 'enlace',
+        url: '/servicios/media-tension',
+        texto: 'Conocer el servicio de media tensión',
+      },
+      {
+        tipo: 'enlace',
+        url: '/servicios/transformadores',
+        texto: 'Ver el servicio de transformadores',
+      },
+      {
+        tipo: 'enlace',
+        url: '/industria',
+        texto: 'Ver soluciones eléctricas para industrias',
+      },
+    ],
+    pendientes: [
+      'Definir si publican el modelo de protocolo de puesta en marcha',
+      'Confirmar plazos típicos de habilitación según la distribuidora',
+    ],
+  },
+  {
+    slug: 'checklist-mantenimiento-electrico-industrial',
+    titulo: 'Checklist de mantenimiento eléctrico preventivo industrial',
+    subtitulo:
+      'Qué revisar, cada cuánto y cómo dejar registro. Un plan que se pueda ejecutar y auditar, no una lista de deseos.',
+    fecha: '2026-10-28',
+    tipo: 'consejo',
+    categoria: 'Energía',
+    destacado: false,
+    extracto:
+      'Checklist de mantenimiento eléctrico preventivo para plantas: tareas mensuales, trimestrales y anuales, qué registrar y cuándo pasar a correctivo.',
+    seoTitle: 'Checklist de Mantenimiento Eléctrico Industrial',
+    seoDescription:
+      'Checklist de mantenimiento eléctrico industrial: tareas mensuales, trimestrales y anuales, termografía, torque, protecciones y documentación.',
+    keywords:
+      'checklist mantenimiento electrico industrial, mantenimiento preventivo planta, termografia tableros, plan mantenimiento electrico, torque conexiones',
+    contenido: [
+      {
+        tipo: 'parrafo',
+        texto:
+          'Un plan de mantenimiento eléctrico sirve cuando se puede ejecutar y auditar. No es una lista de tareas sueltas: es una rutina con frecuencia, responsable y registro para cada intervención.',
+        fuerte: true,
+      },
+      {
+        tipo: 'parrafo',
+        texto:
+          'En una planta, el mantenimiento preventivo compite con la producción. Por eso el plan tiene que ser corto, priorizado por criticidad y compatible con las ventanas de corte. Si exige parar todo cada mes, no se cumple.',
+      },
+      {
+        tipo: 'listado',
+        titulo: 'Cada mes:',
+        items: [
+          'Inspección visual de tableros: olores, ruidos, decoloración y signos de calentamiento',
+          'Limpieza de rejillas y ventilación de tableros y equipos',
+          'Verificación de lámparas de señalización y alarmas',
+          'Control de temperatura y corriente en los circuitos más cargados',
+          'Revisión del estado de bancos de baterías y equipos de respaldo',
+        ],
+      },
+      {
+        tipo: 'listado',
+        titulo: 'Cada trimestre:',
+        items: [
+          'Termografía de tableros, uniones y equipos críticos',
+          'Torque de conexiones en barras y bornes',
+          'Medición de tensión, corriente y desbalance entre fases',
+          'Prueba de protecciones diferenciales y verificación de curvas',
+          'Revisión de la transferencia automática y del grupo electrógeno',
+        ],
+      },
+      {
+        tipo: 'listado',
+        titulo: 'Cada año:',
+        items: [
+          'Medición de puesta a tierra y continuidad de masas',
+          'Ensayo de aislación de líneas y equipos principales',
+          'Mantenimiento del transformador según su tipo y carga',
+          'Actualización de planos, esquema unifilar y ajustes de protecciones',
+          'Informe anual con hallazgos, criticidad y plan de inversión',
+        ],
+      },
+      {
+        tipo: 'parrafo',
+        texto:
+          'El registro es la mitad del valor. Una planilla con fecha, sector, medición, hallazgo y acción permite comparar la evolución, justificar una reparación y demostrar ante una auditoría que el mantenimiento se hizo.',
+      },
+      {
+        tipo: 'listado',
+        titulo: 'Cuándo pasar a correctivo sin esperar la próxima visita:',
+        items: [
+          'Olor a quemado, chispas o decoloración en un tablero',
+          'Protección que dispara sin causa aparente y vuelve a disparar',
+          'Aumento sostenido de temperatura o corriente en un circuito',
+          'Ruido anormal en transformador, contactores o motores',
+          'Puesta a tierra con valores fuera de rango',
+        ],
+      },
+      {
+        tipo: 'faq',
+        titulo: 'Preguntas frecuentes sobre mantenimiento industrial',
+        items: [
+          {
+            pregunta: '¿Cada cuánto se hace mantenimiento en una planta?',
+            respuesta:
+              'Como referencia, inspección mensual, termografía y torque trimestral, y ensayos anuales. Plantas con procesos críticos o turnos continuos suelen acortar la frecuencia.',
+          },
+          {
+            pregunta: '¿Se puede hacer sin parar la producción?',
+            respuesta:
+              'La mayor parte sí. Los trabajos que requieren corte se planifican por sectores y se coordinan con producción. La termografía y las mediciones se hacen en marcha.',
+          },
+          {
+            pregunta: '¿Qué documentación genera el mantenimiento?',
+            respuesta:
+              'Planillas de medición, informes termográficos, registro de protecciones y un informe con hallazgos priorizados. Es lo que se presenta en auditorías y seguros.',
+          },
+          {
+            pregunta: '¿Conviene contratar un plan anual?',
+            respuesta:
+              'Si la planta tiene cargas críticas, sí. Un plan anual ordena las visitas, compara mediciones y evita que el mantenimiento dependa de que alguien se acuerde.',
+          },
+        ],
+      },
+      {
+        tipo: 'enlace',
+        url: '/industria',
+        texto: 'Conocer el plan de mantenimiento para industrias',
+      },
+      {
+        tipo: 'enlace',
+        url: '/servicios/instalaciones-electricas',
+        texto: 'Ver el servicio de instalaciones eléctricas',
+      },
+      {
+        tipo: 'enlace',
+        url: '/presupuesto',
+        texto: 'Solicitar una propuesta de mantenimiento',
+      },
+    ],
+    pendientes: [
+      'Definir si publican la planilla de mantenimiento como descarga',
+      'Confirmar la frecuencia real que ofrecen en contratos anuales',
+    ],
+  },
+  {
+    slug: 'elegir-electricista-industrial-zona-norte',
+    titulo: 'Cómo elegir un electricista industrial en Zona Norte',
+    subtitulo:
+      'No se elige por precio por hora ni por cantidad de años: se elige por capacidad de ejecutar, documentar y responder en una planta en marcha.',
+    fecha: '2026-10-20',
+    tipo: 'consejo',
+    categoria: 'Profesionalismo',
+    destacado: false,
+    extracto:
+      'Criterios para elegir un electricista industrial en Zona Norte: experiencia en media tensión, seguridad, documentación, logística y respaldo técnico.',
+    seoTitle: 'Cómo Elegir un Electricista Industrial en Zona Norte',
+    seoDescription:
+      'Cómo elegir un electricista industrial en Zona Norte: experiencia en media tensión, seguridad, documentación, logística y capacidad de respuesta.',
+    keywords:
+      'electricista industrial zona norte, elegir electricista industrial, proveedor electrico industrial, electricista para planta, media tension zona norte',
+    contenido: [
+      {
+        tipo: 'parrafo',
+        texto:
+          'Un electricista industrial no se elige por el precio de la hora. Se elige por la capacidad de ejecutar una obra, documentarla y responder cuando la planta no puede detenerse.',
+        fuerte: true,
+      },
+      {
+        tipo: 'parrafo',
+        texto:
+          'La diferencia entre un instalador domiciliario y uno industrial no es solo la escala. Cambian las cargas, las protecciones, la media tensión, los procedimientos de seguridad y la documentación que hay que entregar.',
+      },
+      {
+        tipo: 'listado',
+        titulo: 'Qué mirar antes de contratar:',
+        items: [
+          'Experiencia verificable en plantas, tableros de fuerza motriz y media tensión',
+          'Personal habilitado y procedimientos de bloqueo y puesta a tierra',
+          'Capacidad de relevar, proyectar y ejecutar, no solo de conectar',
+          'Documentación: planos, protocolos de medición y ensayos',
+          'Logística para trabajar en parques industriales y coordinar accesos',
+          'Respaldo para responder urgencias sin improvisar',
+          'Seguros y condiciones claras de responsabilidad',
+        ],
+      },
+      {
+        tipo: 'listado',
+        titulo: 'Preguntas que conviene hacer:',
+        items: [
+          '¿Quién va a ejecutar la obra y con qué supervisión?',
+          '¿Qué documentación entregan al final?',
+          '¿Cómo coordinan los cortes con producción?',
+          '¿Qué alcance tiene la garantía y qué cubre?',
+          '¿Pueden trabajar en marcha o solo con la planta detenida?',
+          '¿Cómo se cotiza la movilización y el trabajo fuera de la zona norte?',
+        ],
+      },
+      {
+        tipo: 'listado',
+        titulo: 'Señales de alerta:',
+        items: [
+          'Presupuesto sin alcance, sin materiales y sin plazos',
+          'Promesa de fechas sin relevamiento previo',
+          'No piden planos ni mediciones de la instalación existente',
+          'No mencionan puesta a tierra, protecciones ni ensayos',
+          'No tienen procedimiento de seguridad para trabajar en planta',
+          'Confunden precio por punto con obra industrial',
+        ],
+      },
+      {
+        tipo: 'parrafo',
+        texto:
+          'En Zona Norte, la cercanía importa. Una base en Matheu permite llegar a Escobar, Garín, Pilar, Campana, Zárate, Tigre y San Fernando sin depender de un viaje largo. Para parques industriales, además, hay que conocer los accesos, los permisos y los horarios de cada planta.',
+      },
+      {
+        tipo: 'faq',
+        titulo: 'Preguntas frecuentes para elegir proveedor',
+        items: [
+          {
+            pregunta: '¿Qué diferencia hay entre un electricista domiciliario y uno industrial?',
+            respuesta:
+              'El industrial trabaja con potencias mayores, tableros de fuerza motriz, media tensión y documentación técnica. También necesita procedimientos de seguridad y coordinación con producción.',
+          },
+          {
+            pregunta: '¿Conviene contratar por hora o por obra?',
+            respuesta:
+              'Para una obra industrial conviene un presupuesto por alcance, con etapas y materiales. El precio por hora sirve para tareas puntuales, no para planificar una planta.',
+          },
+          {
+            pregunta: '¿Qué documentación debería entregar?',
+            respuesta:
+              'Planos conformes a obra, esquema unifilar, protocolos de medición, resultados de puesta a tierra e informe de puesta en marcha. Si no hay documentación, la obra queda incompleta.',
+          },
+          {
+            pregunta: '¿Atienden urgencias en plantas?',
+            respuesta:
+              'Sí, con guardia para la zona norte. La urgencia se atiende con el protocolo de la planta y, después, se documenta la causa y la corrección para que no se repita.',
+          },
+        ],
+      },
+      {
+        tipo: 'enlace',
+        url: '/industria',
+        texto: 'Conocer las soluciones eléctricas para industrias',
+      },
+      {
+        tipo: 'enlace',
+        url: '/electricista-zona-norte',
+        texto: 'Ver la cobertura en Zona Norte',
+      },
+      {
+        tipo: 'enlace',
+        url: '/presupuesto',
+        texto: 'Solicitar una evaluación técnica',
+      },
+    ],
+    pendientes: [
+      'Confirmar si publican seguros y alcance de garantía en la web',
+      'Definir si se agrega una sección de preguntas al proveedor',
     ],
   },
 ];

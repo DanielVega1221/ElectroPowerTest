@@ -3,7 +3,7 @@ import './Contact.css';
 import { CONFIG } from '../../config';
 import { trackEvent, getWhatsAppURL } from '../../lib/analytics';
 import { Link } from 'react-router-dom';
-import { FaWhatsapp, FaClipboardList } from 'react-icons/fa';
+import { FaWhatsapp, FaEnvelope, FaClipboardList } from 'react-icons/fa';
 
 const isPrerendered =
   typeof document !== 'undefined' &&
@@ -60,6 +60,16 @@ const Contact = () => {
     trackEvent('whatsapp_click', { source: 'seccion_contacto' });
   };
 
+  const emailHref = `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(
+    'Consulta desde el sitio web de ElectroPower'
+  )}&body=${encodeURIComponent(
+    'Hola! Quisiera hacer una consulta sobre un trabajo eléctrico.\n\nZona:\nTipo de proyecto:\nDetalle:\n\nMi nombre:\nMi teléfono:'
+  )}`;
+
+  const handleEmailClick = () => {
+    trackEvent('email_click', { source: 'seccion_contacto' });
+  };
+
   return (
     <section className="contact" id="contact" ref={sectionRef}>
       <div className="contact-container">
@@ -107,6 +117,13 @@ const Contact = () => {
             >
               <FaWhatsapp /> WhatsApp directo
             </a>
+            <a
+              href={emailHref}
+              className="contact-cta-email"
+              onClick={handleEmailClick}
+            >
+              <FaEnvelope /> Enviar consulta por email
+            </a>
           </div>
 
           <div className="contact-info" ref={infoRef}>
@@ -144,7 +161,15 @@ const Contact = () => {
                 </div>
                 <div className="info-details">
                   <h4>Email</h4>
-                  <p>{CONFIG.CONTACT_EMAIL}</p>
+                  <p>
+                    <a
+                      className="info-email-link"
+                      href={emailHref}
+                      onClick={handleEmailClick}
+                    >
+                      {CONFIG.CONTACT_EMAIL}
+                    </a>
+                  </p>
                 </div>
               </div>
 

@@ -166,7 +166,7 @@ export const ZONAS = [
     faq: [
       {
         q: '¿Hacen instalaciones para casas en loteos de Savio?',
-        a: 'Sí, hacemos el pilar del medidor, la instalación completa y la puesta a tierra con certificado, listos para la habilitación del servicio.',
+        a: 'Sí, hacemos el pilar del medidor, la instalación completa y la puesta a tierra con protocolo de medición, listos para la habilitación del servicio.',
       },
       {
         q: '¿Atienden obras y comercios en Maquinista Savio?',
@@ -205,7 +205,7 @@ export const ZONAS = [
       },
       {
         q: '¿Hacen la instalación completa de una casa nueva?',
-        a: 'Sí, desde el pilar del medidor hasta la última boca, con puesta a tierra y certificados.',
+        a: 'Sí, desde el pilar del medidor hasta la última boca, con puesta a tierra y protocolo de medición.',
       },
       {
         q: '¿Atienden urgencias eléctricas en Maschwitz?',
@@ -240,7 +240,7 @@ export const ZONAS = [
       },
       {
         q: '¿Hacen instalaciones para casas y quintas en Loma Verde?',
-        a: 'Sí, instalamos, ampliamos y normalizamos instalaciones domiciliarias con puesta a tierra y certificados.',
+        a: 'Sí, instalamos, ampliamos y normalizamos instalaciones domiciliarias con puesta a tierra y protocolo de medición.',
       },
       {
         q: '¿Atienden urgencias en Loma Verde?',
@@ -267,7 +267,7 @@ export const ZONAS = [
       'Zonas industriales sobre Panamericana ramal Pilar',
     ],
     puntos:
-      'Ya sea una planta sobre Ruta 8 o un country en Fátima, trabajamos con personal certificado, documentación completa y plazos coordinados.',
+      'Ya sea una planta sobre Ruta 8 o un country en Fátima, trabajamos con equipo con experiencia, documentación completa y plazos coordinados.',
     faq: [
       {
         q: '¿Hacen instalaciones industriales en los parques de Pilar?',
@@ -327,7 +327,7 @@ export const ZONAS = [
     keywords:
       'electricista en tigre, electricista nordelta, instalaciones electricas tigre, countries tigre, electricista zona norte gran buenos aires',
     intro:
-      'Tigre es sinónimo de countries y de barrios del bajo con realidades muy distintas. Instalamos y mantenemos desde casas en Nordelta hasta talleres y comercios ribereños, siempre con personal propio y materiales certificados',
+      'Tigre es sinónimo de countries y de barrios del bajo con realidades muy distintas. Instalamos y mantenemos desde casas en Nordelta hasta talleres y comercios ribereños, siempre con personal propio y materiales de primeras marcas',
     areas: [
       'Tigre centro',
       'Nordelta y countries',
@@ -380,7 +380,7 @@ export const ZONAS = [
       },
       {
         q: '¿Están habilitados para media tensión?',
-        a: 'Sí, contamos con personal certificado para líneas de 13,2 kV y 33 kV, subestaciones transformadoras y mantenimiento de media tensión.',
+        a: 'Sí, contamos con equipo con experiencia en líneas de 13,2 kV y 33 kV, subestaciones transformadoras y mantenimiento de media tensión.',
       },
       {
         q: '¿Atienden a empresas instaladas en countries o barrios cerrados?',
@@ -397,7 +397,7 @@ export const ZONAS = [
     keywords:
       'electricista en san fernando, instalaciones electricas san fernando, electricista victoria, countries san fernando, electricista zona norte gba',
     intro:
-      'San Fernando reúne casco urbano, countries y el delta con sus islas. Instalamos y mantenemos desde casas en Victoria hasta servicios en islas del Delta, con personal propio y materiales certificados',
+      'San Fernando reúne casco urbano, countries y el delta con sus islas. Instalamos y mantenemos desde casas en Victoria hasta servicios en islas del Delta, con personal propio y materiales de primeras marcas',
     areas: [
       'San Fernando centro',
       'Victoria y Virreyes',
@@ -446,7 +446,7 @@ export const ZONAS = [
     faq: [
       {
         q: '¿Hacen instalaciones nuevas en San Isidro?',
-        a: 'Sí, realizamos instalaciones completas desde el pilar del medidor, con puesta a tierra y certificados.',
+        a: 'Sí, realizamos instalaciones completas desde el pilar del medidor, con puesta a tierra y protocolo de medición.',
       },
       {
         q: '¿Trabajan para comercios y oficinas?',
@@ -512,7 +512,7 @@ export const ZONAS = [
       'Zonas de depósitos y talleres de CABA',
     ],
     puntos:
-      'Para trabajos planificados en CABA definimos un programa de obra y logística de materiales. Las urgencias se coordinan según disponibilidad desde nuestra base.',
+      'Para trabajos planificados en CABA definimos un programa de obra y logística de materiales. No cubrimos guardias de urgencia en la ciudad: el foco son obras y mantenimientos programados.',
     faq: [
       {
         q: '¿Hacen obras en CABA con la base en zona norte?',
@@ -523,11 +523,11 @@ export const ZONAS = [
         a: 'Sí, acondicionamos locales, oficinas y áreas comunes de edificios con tableros, iluminación y puesta a tierra.',
       },
       {
-        q: '¿Atienden urgencias eléctricas en CABA?',
-        a: 'Según disponibilidad coordinamos urgencias en CABA; los trabajos planificados son nuestra cobertura principal en la ciudad.',
+        q: '¿Cubren guardias de urgencia en CABA?',
+        a: 'No. Nuestra guardia 24 horas cubre la zona norte de Buenos Aires. En CABA trabajamos con obras y mantenimientos programados, coordinados con antelación.',
       },
     ],
-    badges: ['Obras y mantenimiento programado', 'Presupuesto sin cargo', 'Media tensión certificada'],
+    badges: ['Obras y mantenimiento programado', 'Presupuesto sin cargo', 'Media tensión'],
   },
   {
     slug: 'electricista-en-zarate',
@@ -563,186 +563,6 @@ export const ZONAS = [
         a: 'Sí, hacemos instalaciones domiciliarias y comerciales, puesta a tierra y tableros.',
       },
     ],
-  },
-  {
-    slug: 'electricista-industrial-en-cordoba',
-    ciudad: 'Córdoba',
-    tipo: 'provincia',
-    title: 'Electricista Industrial en Córdoba | Obras y Media Tensión',
-    description:
-      'Obras eléctricas industriales en Córdoba: instalaciones, media tensión, transformadores y mantenimiento programado para plantas y parques industriales.',
-    keywords:
-      'electricista industrial cordoba, instalaciones electricas industriales cordoba, media tensión cordoba, transformadores cordoba, obras electricas industriales',
-    intro:
-      'Realizamos obras eléctricas industriales en la provincia de Córdoba con desplazamiento coordinado desde nuestra base en zona norte de Buenos Aires: instalaciones, media tensión, transformadores y mantenimiento programado para plantas y parques industriales',
-    areas: [
-      'Córdoba Capital y Gran Córdoba',
-      'Villa María',
-      'Río Cuarto',
-      'San Francisco',
-      'Parques industriales de Córdoba',
-    ],
-    puntos:
-      'Para obras en Córdoba armamos el plan de trabajo y la logística de materiales y personal antes de viajar, con cronogramas claros y supervisión técnica en obra.',
-    faq: [
-      {
-        q: '¿Qué obras industriales realizan en Córdoba?',
-        a: 'Instalaciones eléctricas de planta, media tensión, transformadores, tableros y mantenimiento programado para industrias y parques.',
-      },
-      {
-        q: '¿Cómo es el desplazamiento desde zona norte?',
-        a: 'Planificamos la obra, trasladamos materiales y personal con cronograma y nos manejamos con coordinadores en cada proyecto.',
-      },
-      {
-        q: '¿Emiten documentación para la planta?',
-        a: 'Sí, entregamos informes, mediciones y certificaciones de las instalaciones que requieren las industrias y sus seguros.',
-      },
-    ],
-    badges: ['Obras industriales', 'Desplazamiento coordinado', 'Media tensión certificada'],
-  },
-  {
-    slug: 'electricista-industrial-en-santa-fe',
-    ciudad: 'Santa Fe',
-    tipo: 'provincia',
-    title: 'Electricista Industrial en Santa Fe | Obras y Media Tensión',
-    description:
-      'Obras eléctricas industriales en Santa Fe: instalaciones, media tensión, tableros y mantenimiento programado para plantas y parques industriales.',
-    keywords:
-      'electricista industrial santa fe, instalaciones electricas industriales rosario, media tensión santa fe, transformadores santa fe, electricista industrial pymes',
-    intro:
-      'Cubrimos obras eléctricas industriales en la provincia de Santa Fe, con foco en el corredor Rosario–San Lorenzo y la Capital: instalaciones, media tensión, transformadores y mantenimiento programado para plantas en funcionamiento',
-    areas: [
-      'Rosario y Gran Rosario',
-      'San Lorenzo y polo petroquímico',
-      'Santa Fe Capital',
-      'Rafaela y Venado Tuerto',
-      'Parques industriales de Santa Fe',
-    ],
-    puntos:
-      'Trabajamos en el polo petroquímico y agroindustrial santafesino con operativos planificados, permisos de planta y cuadrillas que respetan los protocolos de cada industria.',
-    faq: [
-      {
-        q: '¿Trabajan en el polo petroquímico de San Lorenzo?',
-        a: 'Sí, realizamos media tensión, mantenimiento y ampliaciones en plantas del polo con permisos y protocolos de seguridad.',
-      },
-      {
-        q: '¿Hacen mantenimiento programado en Rosario?',
-        a: 'Sí, ofrecemos planes preventivos periódicos con informes técnicos para industrias y pymes de la zona.',
-      },
-      {
-        q: '¿Emiten documentación para la planta?',
-        a: 'Sí, entregamos informes, mediciones y certificaciones de las instalaciones que requieren las industrias y sus seguros.',
-      },
-    ],
-    badges: ['Obras industriales', 'Desplazamiento coordinado', 'Media tensión certificada'],
-  },
-  {
-    slug: 'electricista-industrial-en-entre-rios',
-    ciudad: 'Entre Ríos',
-    tipo: 'provincia',
-    title: 'Electricista Industrial en Entre Ríos | Media Tensión',
-    description:
-      'Obras eléctricas industriales en Entre Ríos: instalaciones, media tensión, transformadores y mantenimiento programado para plantas agroindustriales.',
-    keywords:
-      'electricista industrial entre rios, instalaciones electricas industriales entrerios, media tensión gualeguaychu, transformadores parana, electricista industrial pymes',
-    intro:
-      'Realizamos obras eléctricas industriales en Entre Ríos, provincia con fuerte actividad agroindustrial: instalaciones, media tensión, transformadores y mantenimiento programado para plantas y establecimientos productivos',
-    areas: [
-      'Paraná y San Benito',
-      'Concordia',
-      'Gualeguaychú',
-      'Concepción del Uruguay',
-      'Plantas agroindustriales y frigoríficos',
-    ],
-    puntos:
-      'Trabajamos con industrias de proceso en marcha: planificamos el mantenimiento para minimizar paradas y entregamos documentación para auditorías.',
-    faq: [
-      {
-        q: '¿Trabajan en plantas agroindustriales de Entre Ríos?',
-        a: 'Sí, realizamos instalaciones, media tensión y mantenimiento en plantas, frigoríficos y establecimientos productivos.',
-      },
-      {
-        q: '¿Cómo coordinan una obra en Entre Ríos?',
-        a: 'Definimos alcance, cronograma y logística de materiales antes del viaje, con supervisión técnica en obra.',
-      },
-      {
-        q: '¿Emiten documentación para la planta?',
-        a: 'Sí, entregamos informes, mediciones y certificaciones de las instalaciones que requieren las industrias y sus seguros.',
-      },
-    ],
-    badges: ['Obras industriales', 'Desplazamiento coordinado', 'Media tensión certificada'],
-  },
-  {
-    slug: 'electricista-industrial-en-la-pampa',
-    ciudad: 'La Pampa',
-    tipo: 'provincia',
-    title: 'Electricista Industrial en La Pampa | Obras y Media Tensión',
-    description:
-      'Obras eléctricas industriales en La Pampa: instalaciones, media tensión, tableros y mantenimiento programado para plantas y establecimientos productivos.',
-    keywords:
-      'electricista industrial la pampa, instalaciones electricas industriales santa rosa, media tensión la pampa, transformadores general pico, electricista industrial obras',
-    intro:
-      'Realizamos obras eléctricas industriales en La Pampa, con foco en Santa Rosa y General Pico: instalaciones, media tensión, tableros y mantenimiento programado para plantas y establecimientos productivos',
-    areas: [
-      'Santa Rosa y Toay',
-      'General Pico',
-      'General Acha',
-      'Zonas agroindustriales',
-      'Plantas de almacenamiento y silos',
-    ],
-    puntos:
-      'Para obras en La Pampa organizamos la logística completa desde zona norte y trabajamos con cronogramas que respetan la operación del establecimiento.',
-    faq: [
-      {
-        q: '¿Qué obras industriales realizan en La Pampa?',
-        a: 'Instalaciones de planta, media tensión, transformadores, tableros y mantenimiento programado para establecimientos productivos.',
-      },
-      {
-        q: '¿Cómo es el desplazamiento desde zona norte?',
-        a: 'Planificamos la obra y la logística de materiales y personal con antelación, con supervisión técnica en el lugar.',
-      },
-      {
-        q: '¿Emiten documentación para la planta?',
-        a: 'Sí, entregamos informes, mediciones y certificaciones de las instalaciones que requieren las industrias y sus seguros.',
-      },
-    ],
-    badges: ['Obras industriales', 'Desplazamiento coordinado', 'Media tensión certificada'],
-  },
-  {
-    slug: 'electricista-industrial-en-rio-negro',
-    ciudad: 'Río Negro',
-    tipo: 'provincia',
-    title: 'Electricista Industrial en Río Negro | Media Tensión',
-    description:
-      'Obras eléctricas industriales en Río Negro: instalaciones, media tensión, transformadores y mantenimiento programado para plantas.',
-    keywords:
-      'electricista industrial rio negro, instalaciones electricas industriales general roca, media tensión río negro, transformadores cipolletti, electricista industrial obras',
-    intro:
-      'Realizamos obras eléctricas industriales en Río Negro, con foco en la zona del Alto Valle y Viedma: instalaciones, media tensión, transformadores y mantenimiento programado para plantas y establecimientos productivos',
-    areas: [
-      'General Roca y Cipolletti',
-      'Viedma',
-      'Alto Valle - producción y empaque',
-      'San Antonio Oeste',
-      'Plantas agroindustriales',
-    ],
-    puntos:
-      'Trabajamos con plantas de empaque y establecimientos productivos del Alto Valle, planificando el mantenimiento para no interrumpir las temporadas.',
-    faq: [
-      {
-        q: '¿Trabajan en plantas de empaque del Alto Valle?',
-        a: 'Sí, realizamos instalaciones, media tensión y mantenimiento en plantas de empaque y establecimientos productivos.',
-      },
-      {
-        q: '¿Cómo coordinan una obra en Río Negro?',
-        a: 'Definimos alcance, cronograma y logística de materiales antes del viaje, con supervisión técnica en obra.',
-      },
-      {
-        q: '¿Emiten documentación para la planta?',
-        a: 'Sí, entregamos informes, mediciones y certificaciones de las instalaciones que requieren las industrias y sus seguros.',
-      },
-    ],
-    badges: ['Obras industriales', 'Desplazamiento coordinado', 'Media tensión certificada'],
   },
 ];
 

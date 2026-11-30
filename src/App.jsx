@@ -14,6 +14,7 @@ const Consejos = lazy(() => import("./paginas/consejos/Consejos.jsx"));
 const Industria = lazy(() => import("./paginas/industria/Industria"));
 const ServicioDetalle = lazy(() => import("./paginas/servicio/ServicioDetalle"));
 const ZonaLanding = lazy(() => import("./paginas/zona/ZonaLanding"));
+const Interior = lazy(() => import("./paginas/interior/Interior"));
 const VarianteLanding = lazy(() => import("./paginas/variante/VarianteLanding"));
 const Presupuesto = lazy(() => import("./paginas/presupuesto/Presupuesto"));
 import { SERVICIOS } from "./data/servicios";
@@ -24,7 +25,8 @@ const EXTRA_TITLES = {
   "/industria": "Soluciones Eléctricas Industriales en Zona Norte | ElectroPower",
   "/presupuesto": "Solicitá tu Presupuesto | ElectroPower",
   "/electricista-24-horas": "Electricista 24 Horas en Escobar y Zona Norte | ElectroPower",
-  "/electricista-matriculado": "Electricista Matriculado en Escobar y Zona Norte | ElectroPower",
+  "/obras-electricas-industriales-en-el-interior":
+    "Obras Eléctricas Industriales en el Interior | ElectroPower",
 };
 
 const PAGE_TITLES = {
@@ -114,7 +116,10 @@ function App() {
         <Route path="/servicios" element={<Services />} />
         <Route path="/industria" element={<Industria />} />
         <Route path="/electricista-24-horas" element={<VarianteLanding slug="electricista-24-horas" />} />
-        <Route path="/electricista-matriculado" element={<VarianteLanding slug="electricista-matriculado" />} />
+        <Route
+          path="/obras-electricas-industriales-en-el-interior"
+          element={<Interior />}
+        />
         {SERVICIOS.map((s) => (
           <Route
             key={s.slug}
