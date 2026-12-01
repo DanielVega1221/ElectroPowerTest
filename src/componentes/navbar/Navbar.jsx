@@ -49,8 +49,19 @@ const Navbar = () => {
       }
     };
 
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') {
+        setIsSectionsOpen(false);
+        setIsMobileMenuOpen(false);
+      }
+    };
+
     document.addEventListener('click', handleClickOutside);
-    return () => document.removeEventListener('click', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   const closeMenu = () => setIsMobileMenuOpen(false);
@@ -83,15 +94,18 @@ const Navbar = () => {
         <button
           className={`mobile-menu-toggle ${isMobileMenuOpen ? "active" : ""}`}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={isMobileMenuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="menu-principal"
+          type="button"
         >
           <span></span>
           <span></span>
           <span></span>
         </button>
 
-        <ul className={`navbar-menu ${isMobileMenuOpen ? "active" : ""}`}>
-          <div className="mobile-menu-header">
+        <ul className={`navbar-menu ${isMobileMenuOpen ? "active" : ""}`} id="menu-principal">
+          <li className="mobile-menu-header">
             <img
               src={logo}
               alt="ElectroPower Logo"
@@ -100,33 +114,32 @@ const Navbar = () => {
               height="50"
             />
             <span className="mobile-menu-brand">ElectroPower</span>
-          </div>
+          </li>
 
           <li className="mobile-menu-label">
             <span>Navegación</span>
           </li>
 
           {/* Dropdown de secciones (solo desktop) */}
-          <li
-            className="nav-dropdown desktop-only"
-            ref={dropdownRef}
-            onMouseEnter={() => setIsSectionsOpen(true)}
-            onMouseLeave={() => setIsSectionsOpen(false)}
-          >
+          <li className="nav-dropdown desktop-only" ref={dropdownRef}>
             <button
               type="button"
               className="nav-dropdown-toggle"
               aria-expanded={isSectionsOpen}
               aria-haspopup="true"
-              onClick={goHomeTop}
+              aria-controls="menu-secciones"
+              onClick={() => setIsSectionsOpen((open) => !open)}
             >
-              Home
+              Secciones
               <FaChevronDown
                 className={`nav-dropdown-chevron ${isSectionsOpen ? 'open' : ''}`}
                 aria-hidden="true"
               />
             </button>
-            <ul className={`nav-dropdown-menu ${isSectionsOpen ? 'open' : ''}`}>
+            <ul
+              className={`nav-dropdown-menu ${isSectionsOpen ? 'open' : ''}`}
+              id="menu-secciones"
+            >
               {SECTION_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} onClick={() => setIsSectionsOpen(false)}>
@@ -165,7 +178,7 @@ const Navbar = () => {
               className="btn-contact"
             >
               <FaClipboardList aria-hidden="true" />
-              Pedir presupuesto
+              Solicitar presupuesto
             </Link>
           </li>
         </ul>

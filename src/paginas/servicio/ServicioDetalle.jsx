@@ -6,12 +6,17 @@ import { getServicio, SERVICIOS } from '../../data/servicios';
 import { ZONAS } from '../../data/zonas';
 import { ICONOS_SERVICIO, BADGE_SERVICIO } from './servicioAssets';
 import { Link } from 'react-router-dom';
-import { FaClipboardList, FaPhoneAlt } from 'react-icons/fa';
+import { FaClipboardList, FaWhatsapp } from 'react-icons/fa';
+import { getWhatsAppURL } from '../../lib/analytics';
 
 const ServicioDetalle = ({ slug }) => {
   const servicio = getServicio(slug);
 
   if (!servicio) return null;
+
+  const whatsappURL = getWhatsAppURL(
+    `Hola ElectroPower, quisiera consultar sobre el servicio de ${servicio.nombre}.`
+  );
 
   const relacionados = (servicio.relacionados || [])
     .map((s) => SERVICIOS.find((x) => x.slug === s))
@@ -203,11 +208,17 @@ const ServicioDetalle = ({ slug }) => {
           <div className="servicio-cta-container">
             <h2>{servicio.banner}</h2>
             <div className="servicio-cta-buttons">
-              <Link to="/presupuesto" className="btn-servicio-whatsapp">
-                <FaClipboardList /> Solicitar mi presupuesto
+              <Link to="/presupuesto" className="btn-servicio-presupuesto">
+                <FaClipboardList /> Solicitar presupuesto
               </Link>
-              <a className="btn-servicio-telefono" href="tel:+5491163521258">
-                <FaPhoneAlt /> Llamar ahora
+              <a
+                className="btn-servicio-whatsapp"
+                href={whatsappURL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaWhatsapp /> Consultar por WhatsApp
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
             </div>
           </div>

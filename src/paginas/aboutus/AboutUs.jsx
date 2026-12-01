@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import "./AboutUs.css";
-import { Link, useNavigate } from "react-router-dom";
-import { FaWhatsapp, FaPhoneAlt, FaClipboardList } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import { FaWhatsapp, FaClipboardList, FaArrowRight } from "react-icons/fa";
+import { getWhatsAppURL } from "../../lib/analytics";
 import Navbar from "../../componentes/navbar/Navbar";
 import Footer from "../../componentes/footer/Footer";
 import WhatsAppButton from "../../componentes/whatsappbutton/WhatsAppButton";
@@ -28,7 +29,9 @@ import logoDilegno from '../../assets/logodilegno.webp';
 const AboutUs = () => {
   const [imageActive, setImageActive] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const navigate = useNavigate();
+  const whatsappURL = getWhatsAppURL(
+    "Hola! Me gustaría solicitar información sobre ElectroPower."
+  );
 
   const images = [imagenNosotros2, imagenNosotros1];
 
@@ -54,19 +57,6 @@ const AboutUs = () => {
   const handleImageClick = (e) => {
     e.stopPropagation();
     setImageActive(!imageActive);
-  };
-
-  const goToContact = () => {
-    navigate("/#contact");
-  };
-
-  const openWhatsApp = () => {
-    const phone = "5491163521258";
-    const msg = encodeURIComponent(
-      "Hola! Me gustaría solicitar información sobre ElectroPower."
-    );
-    const url = `https://wa.me/${phone}?text=${msg}`;
-    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -188,11 +178,6 @@ const AboutUs = () => {
                 <li>Transformadores de rebaje</li>
                 <li>Líneas subterráneas</li>
               </ul>
-              <div className="service-card-actions">
-                <Link to="/presupuesto" className="btn-service-presupuesto">
-                  <FaClipboardList /> Pedir presupuesto
-                </Link>
-              </div>
             </div>
 
             <div className="service-highlight-card">
@@ -213,11 +198,6 @@ const AboutUs = () => {
                 <li>Pilares para medidores</li>
                 <li>Tableros eléctricos</li>
               </ul>
-              <div className="service-card-actions">
-                <Link to="/presupuesto" className="btn-service-presupuesto">
-                  <FaClipboardList /> Pedir presupuesto
-                </Link>
-              </div>
             </div>
 
             <div className="service-highlight-card">
@@ -237,11 +217,6 @@ const AboutUs = () => {
                 <li>Protocolos de medición</li>
                 <li>Urgencias 24 hs</li>
               </ul>
-              <div className="service-card-actions">
-                <Link to="/presupuesto" className="btn-service-presupuesto">
-                  <FaClipboardList /> Pedir presupuesto
-                </Link>
-              </div>
             </div>
 
             <div className="service-highlight-card">
@@ -261,12 +236,13 @@ const AboutUs = () => {
                 <li>Obras civiles y comerciales</li>
                 <li>Plomería, gas y albañilería</li>
               </ul>
-              <div className="service-card-actions">
-                <Link to="/presupuesto" className="btn-service-presupuesto">
-                  <FaClipboardList /> Pedir presupuesto
-                </Link>
-              </div>
             </div>
+          </div>
+
+          <div className="services-all-wrapper">
+            <Link to="/servicios" className="services-all-link">
+              Ver todos nuestros servicios <FaArrowRight aria-hidden="true" />
+            </Link>
           </div>
         </div>
 
@@ -633,12 +609,18 @@ const AboutUs = () => {
               ayudamos a encontrar la mejor solución para tus necesidades.
             </p>
             <div className="cta-buttons">
-              <button className="btn-cta-primary" onClick={goToContact}>
-                <FaPhoneAlt /> Solicitar Cotización
-              </button>
-              <button className="btn-cta-secondary" onClick={openWhatsApp}>
+              <Link to="/presupuesto" className="btn-cta-primary">
+                <FaClipboardList /> Solicitar presupuesto
+              </Link>
+              <a
+                className="btn-cta-secondary"
+                href={whatsappURL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <FaWhatsapp /> Consultar por WhatsApp
-              </button>
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
             </div>
           </div>
         </div>

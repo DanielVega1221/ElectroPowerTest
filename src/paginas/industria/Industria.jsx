@@ -16,7 +16,6 @@ import {
   FaPlug,
   FaClipboardList,
   FaWhatsapp,
-  FaPhoneAlt,
   FaFilePdf,
 } from 'react-icons/fa';
 import { getWhatsAppURL, trackEvent } from '../../lib/analytics';
@@ -89,17 +88,9 @@ const ESTRUCTURA = [
 ];
 
 const Industria = () => {
-  const whatsappMessage = (contexto) =>
-    `Hola ElectroPower, les escribo por ${contexto} para una industria/empresa. Que alguien me contacte.`;
-
-  const handleWhatsApp = (contexto) => {
-    trackEvent('Contact', 'whatsapp', contexto);
-    window.open(
-      getWhatsAppURL(whatsappMessage(contexto)),
-      '_blank',
-      'noopener,noreferrer'
-    );
-  };
+  const whatsappURL = getWhatsAppURL(
+    'Hola ElectroPower, les escribo por una consulta industrial. Que alguien me contacte.'
+  );
 
   return (
     <>
@@ -223,16 +214,17 @@ const Industria = () => {
             </p>
             <div className="industria-cta-buttons">
               <Link to="/presupuesto" className="btn-industria-presupuesto">
-                <FaClipboardList /> Solicitar mi presupuesto
+                <FaClipboardList /> Solicitar presupuesto
               </Link>
-              <button
+              <a
                 className="btn-industria-whatsapp"
-                onClick={() => handleWhatsApp('industria')}
+                href={whatsappURL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { source: 'industria' })}
               >
-                <FaWhatsapp /> Contactar por WhatsApp
-              </button>
-              <a className="btn-industria-telefono" href="tel:+5491163521258">
-                <FaPhoneAlt /> +54 9 11 6352-1258
+                <FaWhatsapp /> Consultar por WhatsApp
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
               <a
                 className="btn-industria-dossier"

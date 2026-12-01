@@ -1,9 +1,13 @@
 import "./Footer.css";
 import logo from "../../assets/logo.png";
 import { Link } from "react-router-dom";
+import { getWhatsAppURL } from "../../lib/analytics";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const whatsappURL = getWhatsAppURL(
+    'Hola! Me gustaría solicitar información sobre los servicios de ElectroPower.'
+  );
 
    const scrollTop = () => {
      window.scrollTo({ top: 0, behavior: "smooth" });
@@ -22,18 +26,6 @@ const Footer = () => {
               Energía, seguridad y compromiso en cada conexión.
             </p>
             <div className="footer-certifications">
-              <div className="cert-badge">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  <path d="M9 12l2 2 4-4" />
-                </svg>
-                <span>Normativa AEA</span>
-              </div>
               <div className="cert-badge">
                 <svg
                   viewBox="0 0 24 24"
@@ -334,7 +326,7 @@ const Footer = () => {
                 href="https://www.facebook.com/profile.php?id=100057360523053"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Facebook"
+                aria-label="Facebook (se abre en una pestaña nueva)"
               >
                 <svg
                   className="social-icon"
@@ -348,7 +340,7 @@ const Footer = () => {
                 href="https://www.instagram.com/electropowerok"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram"
+                aria-label="Instagram (se abre en una pestaña nueva)"
               >
                 <svg
                   className="social-icon"
@@ -363,10 +355,10 @@ const Footer = () => {
                 </svg>
               </a>
               <a
-                href="https://wa.me/5491163521258"
+                href={whatsappURL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp"
+                aria-label="Consultar por WhatsApp (se abre en una pestaña nueva)"
               >
                 <svg
                   className="social-icon"
@@ -391,6 +383,7 @@ const Footer = () => {
               className="uxnicorp-link"
             >
               UXnicorp
+              <span className="sr-only"> (se abre en una pestaña nueva)</span>
             </a>
           </p>
           <nav className="footer-legal">

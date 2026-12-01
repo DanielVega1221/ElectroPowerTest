@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import './Hero.css';
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { trackEvent } from '../../lib/analytics';
-import { FaBolt, FaFileInvoiceDollar } from 'react-icons/fa';
+import { FaBolt, FaClipboardList } from 'react-icons/fa';
 import logoAkapol from '../../assets/logoakapol.png';
 import logoEdenor from '../../assets/logoedenor.png';
 import logoEdesur from '../../assets/logoedesur.png';
@@ -46,7 +46,6 @@ const Hero = () => {
   const urgenciasRef = useRef(null);
   const phraseRef = useRef(null);
   const buttonsRef = useRef(null);
-  const navigate = useNavigate();
 
   useEffect(() => {
     if (isPrerendered) return;
@@ -102,16 +101,6 @@ const Hero = () => {
     };
   }, []);
 
-  const scrollToContact = () => {
-    trackEvent('cta_click', { cta: 'cotizacion_sin_cargo', page: 'home' });
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const goToServices = () => {
-    trackEvent('cta_click', { cta: 'ver_servicios', page: 'home' });
-    navigate("/servicios");
-  };
-
   return (
     <section className="hero" ref={heroRef}>
       <div className="hero-overlay"></div>
@@ -147,12 +136,20 @@ const Hero = () => {
         </div>
 
         <div className="hero-buttons" ref={buttonsRef}>
-          <button className="btn btn-primary" onClick={scrollToContact}>
-            <FaFileInvoiceDollar /> Solicitá tu cotización sin cargo
-          </button>
-          <button className="btn btn-secondary" onClick={goToServices}>
+          <Link
+            to="/presupuesto"
+            className="btn btn-primary"
+            onClick={() => trackEvent('cta_click', { cta: 'solicitar_presupuesto', page: 'home' })}
+          >
+            <FaClipboardList /> Solicitar presupuesto
+          </Link>
+          <Link
+            to="/servicios"
+            className="btn btn-secondary"
+            onClick={() => trackEvent('cta_click', { cta: 'ver_servicios', page: 'home' })}
+          >
             <FaBolt /> Ver nuestros servicios
-          </button>
+          </Link>
         </div>
       </div>
     </section>

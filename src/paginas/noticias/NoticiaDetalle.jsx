@@ -3,6 +3,7 @@ import "./Noticias.css";
 import Navbar from "../../componentes/navbar/Navbar.jsx";
 import Footer from "../../componentes/footer/Footer.jsx";
 import { Link, useParams } from "react-router-dom";
+import { useEffect } from "react";
 import WhatsAppButton from "../../componentes/whatsappbutton/WhatsAppButton.jsx";
 import { getPost, POSTS } from "../../data/posts";
 import rayito from "../../assets/rayito.png";
@@ -67,6 +68,7 @@ const renderBloque = (bloque, idx) => {
               className="link-galan"
             >
               {bloque.texto} →
+              <span className="sr-only"> (se abre en una pestaña nueva)</span>
             </a>
           )}
         </div>
@@ -80,6 +82,10 @@ const NoticiaDetalle = ({ slug: slugProp }) => {
   const urlParam = useParams();
   const slug = slugProp || urlParam.slug;
   const post = getPost(slug);
+
+  useEffect(() => {
+    if (post?.seoTitle) document.title = post.seoTitle;
+  }, [post]);
 
   const volverA = post?.tipo === 'consejo' ? '/consejos' : '/noticias';
   const tituloRelacionados =
@@ -192,7 +198,7 @@ const NoticiaDetalle = ({ slug: slugProp }) => {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="logo-card"
-                    aria-label="Grupo Galan"
+                    aria-label="Grupo Galan (se abre en una pestaña nueva)"
                   >
                     <img
                       src="/logos/galan.png"

@@ -3,7 +3,7 @@ import './Contact.css';
 import { CONFIG } from '../../config';
 import { trackEvent, getWhatsAppURL } from '../../lib/analytics';
 import { Link } from 'react-router-dom';
-import { FaWhatsapp, FaEnvelope, FaClipboardList } from 'react-icons/fa';
+import { FaWhatsapp, FaClipboardList } from 'react-icons/fa';
 
 const isPrerendered =
   typeof document !== 'undefined' &&
@@ -101,12 +101,11 @@ const Contact = () => {
           <div className="contact-cta" ref={ctaRef}>
             <h3>Solicitá tu presupuesto sin cargo</h3>
             <p>
-              Contanos qué necesitás, en qué zona estás y cuándo lo querés. Tu
-              consulta queda armada para enviar por WhatsApp o email en un
-              toque, y te pasamos el alcance y el costo de tu proyecto.
+              Contanos qué necesitás, en qué zona estás y cuándo lo querés. Te
+              respondemos con el alcance y el costo de tu proyecto, sin cargo.
             </p>
             <Link to="/presupuesto" className="contact-cta-btn" onClick={() => trackEvent('presupuesto_click', { source: 'seccion_contacto' })}>
-              <FaClipboardList /> Ir al formulario de presupuesto
+              <FaClipboardList /> Solicitar presupuesto
             </Link>
             <a
               href={getWhatsAppURL('Hola! Me gustaría solicitar información sobre los servicios de ElectroPower.')}
@@ -115,14 +114,8 @@ const Contact = () => {
               className="contact-cta-whatsapp"
               onClick={handleWhatsAppClick}
             >
-              <FaWhatsapp /> WhatsApp directo
-            </a>
-            <a
-              href={emailHref}
-              className="contact-cta-email"
-              onClick={handleEmailClick}
-            >
-              <FaEnvelope /> Enviar consulta por email
+              <FaWhatsapp /> Consultar por WhatsApp
+              <span className="sr-only"> (se abre en una pestaña nueva)</span>
             </a>
           </div>
 

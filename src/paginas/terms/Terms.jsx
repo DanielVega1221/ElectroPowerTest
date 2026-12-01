@@ -271,7 +271,8 @@ const Terms = () => {
                 rel="noopener noreferrer"
                 className="btn-cta-secondary"
               >
-                <FaWhatsapp /> WhatsApp
+                <FaWhatsapp /> Consultar por WhatsApp
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
             </div>
           </div>

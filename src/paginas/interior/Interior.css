@@ -526,12 +526,6 @@
   color: #fff;
 }
 
-.btn-interior-telefono {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-}
-
 .interior-links {
   display: flex;
   flex-wrap: wrap;

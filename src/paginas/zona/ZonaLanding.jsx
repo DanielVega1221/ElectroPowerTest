@@ -8,7 +8,6 @@ import { Link } from 'react-router-dom';
 import {
   FaClipboardList,
   FaClipboardCheck,
-  FaPhoneAlt,
   FaWhatsapp,
   FaMapMarkerAlt,
 } from 'react-icons/fa';
@@ -215,7 +214,7 @@ const ZonaLanding = ({ slug }) => {
             <h2>¿Necesitás un electricista en {zona.ciudad}?</h2>
             <div className="zona-cta-buttons">
               <Link to="/presupuesto" className="btn-zona-presupuesto">
-                <FaClipboardList /> Solicitar mi presupuesto
+                <FaClipboardList /> Solicitar presupuesto
               </Link>
               <a
                 className="btn-zona-whatsapp"
@@ -224,9 +223,7 @@ const ZonaLanding = ({ slug }) => {
                 rel="noopener noreferrer"
               >
                 <FaWhatsapp /> Consultar por WhatsApp
-              </a>
-              <a className="btn-zona-telefono" href="tel:+5491163521258">
-                <FaPhoneAlt /> Llamar ahora
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
             </div>
           </div>

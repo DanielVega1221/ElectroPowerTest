@@ -7,20 +7,13 @@ import WhatsAppButton from "../../componentes/whatsappbutton/WhatsAppButton";
 import { SERVICIOS } from "../../data/servicios";
 import { ICONOS_SERVICIO, BADGE_SERVICIO } from "../servicio/servicioAssets";
 import { IMAGENES_SERVICIO } from "./serviceImagenes";
-import { CONFIG } from "../../config";
 import { getWhatsAppURL } from "../../lib/analytics";
 import { FaWhatsapp, FaClipboardList } from "react-icons/fa";
 
 const Services = () => {
-  const openWhatsApp = () => {
-    window.open(
-      getWhatsAppURL(
-        "Hola! Me gustaría solicitar información sobre los servicios de ElectroPower."
-      ),
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
+  const whatsappURL = getWhatsAppURL(
+    "Hola! Me gustaría solicitar información sobre los servicios de ElectroPower."
+  );
 
   return (
     <section className="services" id="services">
@@ -33,12 +26,12 @@ const Services = () => {
             En <strong>ElectroPower</strong> ofrecemos soluciones eléctricas
             completas para proyectos{" "}
             <strong>residenciales, comerciales e industriales.</strong>
-            Con experiencia desde 2019, nuestro equipo técnico aporta
+            Con más de 6 años de experiencia, nuestro equipo técnico aporta
             calidad, seguridad y eficiencia en cada trabajo.
           </p>
           <p className="services-subtitle-secondary">
-            Elegí el trabajo que necesitás y contanos tu caso: te orientamos y
-            te armamos un presupuesto sin cargo.
+            Tocá cada servicio para ver la información completa de alcance,
+            proceso de trabajo y a quién está dirigido.
           </p>
         </div>
 
@@ -46,7 +39,7 @@ const Services = () => {
           {SERVICIOS.map((service, index) => (
             <Link
               key={service.slug}
-              to="/presupuesto"
+              to={`/servicios/${service.slug}`}
               className="service-card"
               style={{ animationDelay: `${0.1 * (index + 1)}s` }}
             >
@@ -94,24 +87,24 @@ const Services = () => {
               <strong>
                 Los trabajos que realizamos incluyen de ser necesario:
               </strong>
-              <u className="listado-servicios">
-                <li> Asesoramiento en cualquier Proyecto de Construcción</li>
-                <li>Elaboración de Presupuestos</li>
-                <li>
-                  Construcción y Remodelación de Obras Civiles, Comerciales e
-                  Industriales
-                </li>
-                <li>
-                  Abarcamos todo lo que dicho Proceso pueda incluir.
-                  (Albañilería, Plomería, Gasista).
-                </li>
-                <li>Construcciones en Seco (Durlock)</li>
-                <li>
-                  Realización de sistema de Aire Acondicionado Centralizado
-                  (Sistema con conductos Climaver)
-                </li>
-              </u>
             </p>
+            <ul className="services-subtitle listado-servicios">
+              <li> Asesoramiento en cualquier Proyecto de Construcción</li>
+              <li>Elaboración de Presupuestos</li>
+              <li>
+                Construcción y Remodelación de Obras Civiles, Comerciales e
+                Industriales
+              </li>
+              <li>
+                Abarcamos todo lo que dicho Proceso pueda incluir.
+                (Albañilería, Plomería, Gasista).
+              </li>
+              <li>Construcciones en Seco (Durlock)</li>
+              <li>
+                Realización de sistema de Aire Acondicionado Centralizado
+                (Sistema con conductos Climaver)
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -126,11 +119,17 @@ const Services = () => {
             </p>
             <div className="cta-buttons-tres">
               <Link to="/presupuesto" className="btn-cta-primary-tres">
-                <FaClipboardList /> Solicitar mi presupuesto
+                <FaClipboardList /> Solicitar presupuesto
               </Link>
-              <button className="btn-cta-secondary-tres" onClick={openWhatsApp}>
+              <a
+                className="btn-cta-secondary-tres"
+                href={whatsappURL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <FaWhatsapp /> Consultar por WhatsApp
-              </button>
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
             </div>
           </div>
         </div>

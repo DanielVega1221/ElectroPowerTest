@@ -1,11 +1,9 @@
 import './WhatsAppButton.css';
-import { CONFIG } from '../../config';
-import { trackEvent } from '../../lib/analytics';
+import { trackEvent, getWhatsAppURL } from '../../lib/analytics';
 
 const WhatsAppButton = () => {
-  const phoneNumber = CONFIG.WHATSAPP_NUMBER;
   const message = 'Hola! Me gustaría solicitar información sobre los servicios de ElectroPower.';
-  const whatsappURL = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+  const whatsappURL = getWhatsAppURL(message);
 
   const handleClick = () => {
     trackEvent('whatsapp_click', { source: 'flotante' });
@@ -17,7 +15,7 @@ const WhatsAppButton = () => {
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-button" 
-      aria-label="Contactar por WhatsApp"
+      aria-label="Consultar por WhatsApp (se abre en una pestaña nueva)"
       onClick={handleClick}
     >
       <svg 

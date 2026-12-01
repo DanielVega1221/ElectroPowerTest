@@ -42,7 +42,7 @@ export const ZONAS = [
     ciudad: 'Garín',
     title: 'Electricista en Garín | Vivienda e Industria | ElectroPower',
     description:
-      'Electricista en Garín con experiencia desde 2019. Instalaciones para casas, comercios y fábricas, media tensión y urgencias en los parques OKS y GIPO.',
+      'Electricista en Garín con más de 6 años de experiencia. Instalaciones para casas, comercios y fábricas, media tensión y urgencias en los parques OKS y GIPO.',
     keywords:
       'electricista en garín, electricista parque industrial garín, instalaciones eléctricas garín, media tensión garín, urgencias eléctricas garín',
     intro:

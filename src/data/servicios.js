@@ -228,7 +228,7 @@ export const SERVICIOS = [
     nombre: 'Media Tensión',
     title: 'Media Tensión (13,2 kV y 33 kV) en Zona Norte | ElectroPower',
     description:
-      'Tendido de líneas de media tensión en 13,2 kV y 33 kV, subestaciones transformadoras, mediciones e inspecciones termográficas. Equipo con experiencia en media tensión.',
+      'Líneas de media tensión en 13,2 kV y 33 kV, subestaciones transformadoras, mediciones e inspecciones termográficas. Equipo con experiencia.',
     keywords:
       'media tensión zona norte, líneas 13.2 kV 33 kV, subestaciones transformadoras, tendido media tensión, inspección termográfica, mantenimiento media tensión',
     intro:

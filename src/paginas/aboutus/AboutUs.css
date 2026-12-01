@@ -452,41 +452,37 @@
   font-weight: 700;
 }
 
-/* Service Card Actions (deriva al formulario de presupuesto) */
-.service-card-actions {
+/* Enlace único a todas las áreas de servicio */
+.services-all-wrapper {
   display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  margin-top: auto;
-  padding-top: 1.5rem;
-  border-top: 2px solid #f0f0f0;
+  justify-content: center;
+  margin-top: 2.5rem;
 }
 
-.btn-service-presupuesto {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 0.9rem 1.5rem;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #62C3F8 0%, #3AAFED 100%);
-  color: white;
-  box-shadow: 0 4px 15px rgba(98, 195, 248, 0.3);
-  transition: all 0.3s ease;
-  display: flex;
+.services-all-link {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  text-align: center;
+  gap: 0.7rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #62C3F8 0%, #3AAFED 100%);
+  color: #fff;
   text-decoration: none;
+  box-shadow: 0 6px 20px rgba(98, 195, 248, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
 
-.btn-service-presupuesto:hover {
+.services-all-link:hover {
   background: linear-gradient(135deg, #003d6e 0%, #4db3e8 100%);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(98, 195, 248, 0.4);
+  box-shadow: 0 10px 26px rgba(98, 195, 248, 0.4);
 }
 
-.btn-service-presupuesto:active {
+.services-all-link:active {
   transform: translateY(0);
 }
 
@@ -1350,6 +1346,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
+  text-decoration: none;
 }
 
 .btn-cta-primary {
@@ -1727,9 +1724,9 @@
     font-size: 0.95rem;
   }
 
-  .btn-service-presupuesto {
+  .services-all-link {
     font-size: 0.9rem;
-    padding: 0.8rem 1.2rem;
+    padding: 0.85rem 1.4rem;
   }
 }
 

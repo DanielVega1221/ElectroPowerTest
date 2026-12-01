@@ -711,30 +711,7 @@
   flex-wrap: wrap;
 }
 
-.btn-servicio-whatsapp {
-  background: #25d366;
-  color: #fff;
-  border: none;
-  padding: 0.9rem 1.8rem;
-  border-radius: 50px;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.btn-servicio-whatsapp:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
-}
-
-.btn-servicio-telefono {
+.btn-servicio-presupuesto {
   background: var(--azul-profundo);
   color: #fff;
   text-decoration: none;
@@ -745,13 +722,35 @@
   font-size: 1rem;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.btn-servicio-telefono:hover {
+.btn-servicio-presupuesto:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 25px rgba(0, 79, 140, 0.4);
+}
+
+.btn-servicio-whatsapp {
+  background: #25d366;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.9rem 1.8rem;
+  border-radius: 50px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-servicio-whatsapp:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
 }
 
 /* ===== Responsive ===== */

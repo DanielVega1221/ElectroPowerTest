@@ -653,27 +653,6 @@
   box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
 }
 
-.btn-zona-telefono {
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--azul-profundo);
-  border: 1px solid rgba(0, 79, 140, 0.15);
-  text-decoration: none;
-  padding: 0.9rem 1.8rem;
-  border-radius: 50px;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.btn-zona-telefono:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(0, 79, 140, 0.25);
-}
-
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
   .zona { padding: 4rem 1.5rem 0; }

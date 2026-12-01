@@ -269,13 +269,14 @@
 }
 
 .location-map {
-  height: 440px;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   border-radius: var(--border-radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
   border: 2px solid var(--gris-acero);
-  transition: all var(--transition-normal);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
   animation: fadeInUp 0.6s ease-out 0.4s both;
   background: #eef5f9;
 }
@@ -285,67 +286,21 @@
   box-shadow: 0 15px 40px rgba(98, 195, 248, 0.15);
 }
 
-.map-static {
-  position: relative;
+.map-frame {
+  display: block;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    linear-gradient(120deg, rgba(98, 195, 248, 0.18), transparent 60%),
-    radial-gradient(circle at 72% 28%, rgba(255, 212, 59, 0.16), transparent 45%),
-    #eef5f9;
-}
-
-.map-grid {
-  position: absolute;
-  inset: -20%;
-  background-image:
-    linear-gradient(rgba(0, 79, 140, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 79, 140, 0.08) 1px, transparent 1px);
-  background-size: 48px 48px;
-  transform: rotate(-12deg);
-}
-
-.map-route {
-  position: absolute;
-  top: 18%;
-  left: -10%;
-  width: 120%;
-  height: 3px;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(98, 195, 248, 0.8) 0 14px,
-    transparent 14px 26px
-  );
-  transform: rotate(-18deg);
-  opacity: 0.8;
-}
-
-.map-pin {
-  position: absolute;
-  top: 30%;
-  left: 32%;
-  width: 44px;
-  height: 44px;
-  color: var(--azul-profundo);
-  filter: drop-shadow(0 6px 10px rgba(0, 79, 140, 0.35));
+  height: 440px;
+  border: 0;
+  background: #eef5f9;
 }
 
 .map-card {
-  position: absolute;
-  left: 1.5rem;
-  right: 1.5rem;
-  bottom: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  background: rgba(255, 255, 255, 0.96);
-  border-radius: var(--border-radius-md);
+  background: #fff;
+  border-top: 1px solid rgba(0, 79, 140, 0.1);
   padding: 1.25rem 1.5rem;
-  box-shadow: 0 10px 30px rgba(0, 79, 140, 0.12);
 }
 
 .map-card span {
@@ -420,7 +375,7 @@
     gap: 2rem;
   }
 
-  .location-map {
+  .map-frame {
     height: 400px;
   }
 }
@@ -486,11 +441,10 @@
   }
 
   .location-map {
-    height: 300px;
     border-radius: 15px;
   }
 
   .map-frame {
-    border-radius: 15px;
+    height: 300px;
   }
 }

@@ -12,7 +12,7 @@ const WhyChoose = () => {
         </svg>
       ),
       title: 'Experiencia comprobada',
-      description: 'Desde 2019 brindando soluciones eléctricas en Buenos Aires, con experiencia previa en distribución eléctrica y en empresas farmacéuticas y de consumo masivo.'
+      description: 'Con más de 6 años brindando soluciones eléctricas en Buenos Aires, con experiencia previa en distribución eléctrica y en empresas farmacéuticas y de consumo masivo.'
     },
     {
       id: 2,

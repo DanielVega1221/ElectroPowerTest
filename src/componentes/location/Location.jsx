@@ -5,6 +5,9 @@ import { ZONAS } from '../../data/zonas';
 const MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Hip%C3%B3lito+Yrigoyen+450+Matheu+Buenos+Aires';
 
+const MAPS_EMBED_URL =
+  'https://www.google.com/maps?q=Hip%C3%B3lito+Yrigoyen+450,+Matheu,+Buenos+Aires&output=embed';
+
 const Location = () => {
   return (
     <section className="location" id="location">
@@ -134,33 +137,26 @@ const Location = () => {
           </div>
 
           <div className="location-map">
-            <div className="map-static">
-              <div className="map-grid" aria-hidden="true"></div>
-              <div className="map-route" aria-hidden="true"></div>
-              <svg
-                className="map-pin"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
+            <iframe
+              className="map-frame"
+              title="Mapa de la base operativa de ElectroPower en Hipólito Yrigoyen 450, Matheu"
+              src={MAPS_EMBED_URL}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <div className="map-card">
+              <span className="map-card-label">Base operativa</span>
+              <strong>Hipólito Yrigoyen 450</strong>
+              <span>Matheu, Buenos Aires · B1627</span>
+              <a
+                href={MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="map-card-link"
               >
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <div className="map-card">
-                <span className="map-card-label">Base operativa</span>
-                <strong>Hipólito Yrigoyen 450</strong>
-                <span>Matheu, Buenos Aires · B1627</span>
-                <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="map-card-link"
-                >
-                  Abrir en Google Maps →
-                </a>
-              </div>
+                Abrir en Google Maps →
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
             </div>
           </div>
         </div>

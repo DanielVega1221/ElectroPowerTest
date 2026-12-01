@@ -7,7 +7,7 @@ import { ZONAS } from '../../data/zonas';
 import { SERVICIOS } from '../../data/servicios';
 import { CONFIG } from '../../config';
 import { trackEvent, getWhatsAppURL } from '../../lib/analytics';
-import { FaWhatsapp, FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
+import { FaWhatsapp, FaEnvelope } from 'react-icons/fa';
 
 const TOTAL_STEPS = 5;
 
@@ -96,6 +96,18 @@ const Presupuesto = () => {
       .join('\n');
   };
 
+  const buildWhatsAppFollowUp = () => {
+    return [
+      'Hola! Acabo de enviar una consulta desde el formulario web de ElectroPower.',
+      `• Nombre: ${answers.nombre}`,
+      answers.tipo ? `• Tipo de proyecto: ${answers.tipo}` : null,
+      answers.zona ? `• Zona: ${answers.zona}` : null,
+      'Prefiero seguir por WhatsApp.',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  };
+
   const buildMailtoURL = () => {
     const subject = `Consulta web: ${answers.tipo || 'Proyecto'} en ${
       answers.zona || 'zona a confirmar'
@@ -103,15 +115,6 @@ const Presupuesto = () => {
     return `mailto:${CONFIG.CONTACT_EMAIL}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(buildMessage())}`;
-  };
-
-  const enviarWhatsApp = () => {
-    const next = validateContact();
-    setErrors(next);
-    if (Object.keys(next).length > 0) return;
-    window.open(getWhatsAppURL(buildMessage()), '_blank', 'noopener,noreferrer');
-    trackEvent('presupuesto_submit', { metodo: 'whatsapp', tipo: answers.tipo });
-    setSubmitStatus('whatsapp');
   };
 
   const enviarEmail = async () => {
@@ -219,11 +222,9 @@ const Presupuesto = () => {
               <span></span>
             </div>
             <p className="presupuesto-hero-text">
-              Contanos qué necesitás, en qué zona estás y cuándo lo querés, y
-              tu consulta queda armada para enviar por WhatsApp o email en un
-              toque. Te pasamos el alcance y el costo: para obras con
-              relevamiento coordinamos una visita y ahí sí te cerramos el
-              número definitivo.
+              Contanos qué necesitás, en qué zona estás y cuándo lo querés. Te
+              pasamos el alcance y el costo: para obras con relevamiento
+              coordinamos una visita y ahí sí te cerramos el número definitivo.
             </p>
           </div>
         </section>
@@ -240,17 +241,24 @@ const Presupuesto = () => {
               Paso {step + 1} de {TOTAL_STEPS}
             </div>
 
-            {submitStatus === 'whatsapp' || submitStatus === 'email-success' ? (
+            {submitStatus === 'email-success' ? (
               <div className="presupuesto-exito" role="status">
                 <h2>¡Listo!</h2>
-                <p>
-                  {submitStatus === 'whatsapp'
-                    ? 'Se abrió WhatsApp con tu consulta armada. Enviala para que la recibamos.'
-                    : 'Recibimos tu consulta. Te vamos a contactar para avanzar.'}
-                </p>
-                <button className="btn-presupuesto-repetir" onClick={resetQuiz}>
-                  Hacer otra consulta
-                </button>
+                <p>Recibimos tu consulta. Te vamos a contactar para avanzar.</p>
+                <div className="presupuesto-exito-buttons">
+                  <a
+                    className="btn-presupuesto-whatsapp"
+                    href={getWhatsAppURL(buildWhatsAppFollowUp())}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <FaWhatsapp /> Prefiero seguir por WhatsApp
+                    <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                  </a>
+                  <button className="btn-presupuesto-repetir" onClick={resetQuiz}>
+                    Hacer otra consulta
+                  </button>
+                </div>
               </div>
             ) : submitStatus === 'error' ? (
               <div className="presupuesto-error" role="alert">
@@ -268,11 +276,9 @@ const Presupuesto = () => {
                     className="btn-presupuesto-email"
                     onClick={enviarEmail}
                     disabled={submitStatus === 'sending'}
+                    aria-busy={submitStatus === 'sending'}
                   >
                     <FaEnvelope /> Reintentar por email
-                  </button>
-                  <button className="btn-presupuesto-whatsapp" onClick={enviarWhatsApp}>
-                    <FaWhatsapp /> Enviar por WhatsApp
                   </button>
                   <button className="btn-presupuesto-repetir" onClick={resetQuiz}>
                     Empezar de nuevo
@@ -398,37 +404,22 @@ const Presupuesto = () => {
                       Siguiente →
                     </button>
                   ) : (
-                    <>
-                      <button
-                        className="btn-presupuesto-whatsapp"
-                        onClick={enviarWhatsApp}
-                        disabled={submitStatus === 'sending'}
-                      >
-                        <FaWhatsapp /> Enviar por WhatsApp
-                      </button>
-                      <button
-                        className="btn-presupuesto-email"
-                        onClick={enviarEmail}
-                        disabled={submitStatus === 'sending'}
-                      >
-                        {submitStatus === 'sending' ? 'Enviando...' : (
-                          <>
-                            <FaEnvelope /> Enviar por email
-                          </>
-                        )}
-                      </button>
-                    </>
+                    <button
+                      className="btn-presupuesto-email"
+                      onClick={enviarEmail}
+                      disabled={submitStatus === 'sending'}
+                      aria-busy={submitStatus === 'sending'}
+                    >
+                      {submitStatus === 'sending' ? (
+                        'Enviando...'
+                      ) : (
+                        <>
+                          <FaEnvelope /> Enviar consulta
+                        </>
+                      )}
+                    </button>
                   )}
                 </div>
-                {step === 4 && (
-                  <p className="presupuesto-email-alt">
-                    Si preferís usar tu cliente de correo,{' '}
-                    <a className="presupuesto-email-link" href={buildMailtoURL()}>
-                      escribinos por email
-                    </a>
-                    . Recibimos la consulta en {CONFIG.CONTACT_EMAIL}.
-                  </p>
-                )}
               </>
             )}
           </div>
@@ -465,19 +456,6 @@ const Presupuesto = () => {
           </div>
         </section>
 
-        <section className="presupuesto-cta">
-          <div className="presupuesto-cta-container">
-            <h2>¿Preferís hablar directo?</h2>
-            <div className="presupuesto-cta-buttons">
-              <a className="presupuesto-cta-whatsapp" href={`https://wa.me/${CONFIG.WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
-                <FaWhatsapp /> WhatsApp directo
-              </a>
-              <a className="presupuesto-cta-telefono" href={`tel:+${CONFIG.WHATSAPP_NUMBER}`}>
-                <FaPhoneAlt /> Llamar ahora
-              </a>
-            </div>
-          </div>
-        </section>
       </main>
 
       <WhatsAppButton />

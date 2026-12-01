@@ -284,7 +284,7 @@ const fundadorSchema = {
 
 const ROUTES = {
   '/': {
-    title: 'Electricista en Escobar y Zona Norte | Instalaciones Eléctricas',
+    title: 'Electricista en Escobar y Zona Norte | ElectroPower',
     description:
       'Electricistas en Escobar y Zona Norte de Buenos Aires. Urgencias eléctricas 24 hs, instalaciones eléctricas, tableros y climatización. Presupuesto sin cargo.',
     keywords:
@@ -304,7 +304,7 @@ const ROUTES = {
     ],
   },
   '/industria': {
-    title: 'Soluciones Eléctricas Industriales en Zona Norte | ElectroPower',
+    title: 'Instalaciones Eléctricas Industriales en Zona Norte',
     description:
       'Instalaciones eléctricas para industrias en Escobar, Garín (Parque OKS/CIPO) y zona norte. Media tensión 13,2 kV y 33 kV, transformadores y mantenimiento.',
     keywords:
@@ -340,11 +340,11 @@ const ROUTES = {
     ],
   },
   '/noticias': {
-    title: 'Noticias y Casos de Éxito | ElectroPower',
+    title: 'Noticias y Novedades | ElectroPower',
     description:
-      'Novedades, obras y alianzas de ElectroPower: casos de éxito industriales, mantenimiento y acuerdos que amplían nuestros servicios eléctricos en zona norte.',
+      'Novedades, obras y alianzas de ElectroPower: noticias sobre mantenimiento eléctrico, media tensión y servicios en zona norte.',
     keywords:
-      'electropower, noticias, casos de exito, obras electricas industriales, grupos electrógenos, grupo galán, alianza estratégica',
+      'electropower, noticias, novedades, obras electricas industriales, mantenimiento electrico, media tension, zona norte',
     schemas: [LOCAL_BUSINESS, breadcrumbs([{ name: 'Inicio', item: '/' }, { name: 'Noticias' }], '/noticias')],
   },
   '/consejos': {
@@ -598,7 +598,7 @@ const { render } = await import(
 
 for (const [path, route] of Object.entries(ROUTES)) {
   const appHtml = (await render(path)).replace(
-    /<link rel="preload" as="image" href="[^"]*"\/?>/g,
+    /<link\b[^>]*\brel="preload"[^>]*>/g,
     ''
   );
 

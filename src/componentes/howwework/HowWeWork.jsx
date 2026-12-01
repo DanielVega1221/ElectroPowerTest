@@ -185,7 +185,7 @@ const HowWeWork = () => {
                 <div className="overlay-content">
                   <h3 className="overlay-title">Equipo con experiencia</h3>
                   <p className="overlay-text">
-                    Desde 2019 trabajando con criterio técnico
+                    Más de 6 años trabajando con criterio técnico
                     y calidad
                   </p>
                 </div>

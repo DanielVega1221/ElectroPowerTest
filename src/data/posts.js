@@ -633,7 +633,7 @@ export const POSTS = [
       {
         tipo: 'enlace',
         url: '/presupuesto',
-        texto: 'Solicitar mi presupuesto',
+        texto: 'Solicitar presupuesto',
       },
     ],
     pendientes: [
@@ -1199,7 +1199,7 @@ export const POSTS = [
     subtitulo:
       'Relevamiento, factibilidad, transformador y media tensión: el orden de un proyecto que no debería frenar la producción.',
     fecha: '2026-09-10',
-    tipo: 'novedad',
+    tipo: 'consejo',
     categoria: 'Obras',
     destacado: false,
     extracto:
@@ -1260,7 +1260,7 @@ export const POSTS = [
     subtitulo:
       'Alcance, frecuencia, informes y respuesta ante urgencias: los puntos que definen si el contrato sirve o solo suma un papel.',
     fecha: '2026-09-15',
-    tipo: 'novedad',
+    tipo: 'consejo',
     categoria: 'Técnico',
     destacado: false,
     extracto:

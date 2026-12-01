@@ -526,6 +526,8 @@
 .listado-servicios {
   list-style: none;
   text-decoration: none;
+  padding-left: 0;
+  margin-top: 0.25rem;
 }
 
 .services-cta-dos {

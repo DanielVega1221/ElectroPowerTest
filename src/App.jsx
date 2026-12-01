@@ -1,28 +1,13 @@
 import "./App.css";
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { trackPageView } from "./lib/analytics";
-
-const Home = lazy(() => import("./paginas/home/Home"));
-const Services = lazy(() => import("./paginas/services/Services"));
-const AboutUs = lazy(() => import("./paginas/aboutus/AboutUs"));
-const Pagina404 = lazy(() => import("./paginas/pagina404/Pagina404"));
-const Terms = lazy(() => import("./paginas/terms/Terms"));
-const Noticias = lazy(() => import("./paginas/noticias/Noticias.jsx"));
-const NoticiaDetalle = lazy(() => import("./paginas/noticias/NoticiaDetalle.jsx"));
-const Consejos = lazy(() => import("./paginas/consejos/Consejos.jsx"));
-const Industria = lazy(() => import("./paginas/industria/Industria"));
-const ServicioDetalle = lazy(() => import("./paginas/servicio/ServicioDetalle"));
-const ZonaLanding = lazy(() => import("./paginas/zona/ZonaLanding"));
-const Interior = lazy(() => import("./paginas/interior/Interior"));
-const VarianteLanding = lazy(() => import("./paginas/variante/VarianteLanding"));
-const Presupuesto = lazy(() => import("./paginas/presupuesto/Presupuesto"));
+import { getLoaded, preload } from "./lib/rutas";
 import { SERVICIOS } from "./data/servicios";
 import { ZONAS } from "./data/zonas";
-import { POSTS } from "./data/posts";
 
 const EXTRA_TITLES = {
-  "/industria": "Soluciones Eléctricas Industriales en Zona Norte | ElectroPower",
+  "/industria": "Instalaciones Eléctricas Industriales en Zona Norte",
   "/presupuesto": "Solicitá tu Presupuesto | ElectroPower",
   "/electricista-24-horas": "Electricista 24 Horas en Escobar y Zona Norte | ElectroPower",
   "/obras-electricas-industriales-en-el-interior":
@@ -30,15 +15,15 @@ const EXTRA_TITLES = {
 };
 
 const PAGE_TITLES = {
-  "/": "Electricista en Escobar y Zona Norte | Instalaciones Eléctricas | ElectroPower",
+  "/": "Electricista en Escobar y Zona Norte | ElectroPower",
   "/servicios": "Servicios Eléctricos en Zona Norte | ElectroPower",
   "/nosotros": "ElectroPower | Electricistas en Escobar y Zona Norte",
-  "/noticias": "Noticias | ElectroPower",
+  "/noticias": "Noticias y Novedades | ElectroPower",
   "/consejos": "Consejos Eléctricos | ElectroPower",
   "/terminos": "Términos de Servicio y Política de Privacidad | ElectroPower",
+  "/404": "Página no encontrada | ElectroPower",
   ...SERVICIOS.reduce((acc, s) => ({ ...acc, [`/servicios/${s.slug}`]: s.title }), {}),
   ...ZONAS.reduce((acc, z) => ({ ...acc, [`/${z.slug}`]: z.title }), {}),
-  ...POSTS.reduce((acc, p) => ({ ...acc, [`/noticias/${p.slug}`]: p.seoTitle }), {}),
   ...EXTRA_TITLES,
 };
 
@@ -51,13 +36,28 @@ const TITLE_FALLBACK = (pathname) => {
   return "ElectroPower | Electricista en Buenos Aires | Servicios Eléctricos";
 };
 
+// Resuelve la página desde la caché de chunks. Si todavía no está cargada,
+// lanza la promesa y Suspense muestra el fallback (solo en navegación cliente;
+// en SSR y en la hidratación inicial el chunk ya está precargado).
+function RouteView({ k, ...props }) {
+  const Component = getLoaded(k);
+  if (!Component) throw preload(k);
+  return <Component {...props} />;
+}
+
 function App() {
   
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = PAGE_TITLES[location.pathname] ?? TITLE_FALLBACK(location.pathname);
+    const title = PAGE_TITLES[location.pathname];
+    if (title) {
+      document.title = title;
+    } else if (!location.pathname.startsWith("/noticias/")) {
+      // Los artículos definen su propio title desde NoticiaDetalle.
+      document.title = TITLE_FALLBACK(location.pathname);
+    }
   }, [location.pathname]);
 
   useEffect(() => {
@@ -110,39 +110,39 @@ function App() {
 
   return (
     <div className="app">
-      <Suspense fallback={null}>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/servicios" element={<Services />} />
-        <Route path="/industria" element={<Industria />} />
-        <Route path="/electricista-24-horas" element={<VarianteLanding slug="electricista-24-horas" />} />
-        <Route
-          path="/obras-electricas-industriales-en-el-interior"
-          element={<Interior />}
-        />
-        {SERVICIOS.map((s) => (
+      <Suspense fallback={<div className="route-fallback" aria-hidden="true" />}>
+        <Routes>
+          <Route path="/" element={<RouteView k="home" />} />
+          <Route path="/servicios" element={<RouteView k="servicios" />} />
+          <Route path="/industria" element={<RouteView k="industria" />} />
+          <Route path="/electricista-24-horas" element={<RouteView k="variante" slug="electricista-24-horas" />} />
           <Route
-            key={s.slug}
-            path={`/servicios/${s.slug}`}
-            element={<ServicioDetalle slug={s.slug} />}
+            path="/obras-electricas-industriales-en-el-interior"
+            element={<RouteView k="interior" />}
           />
-        ))}
-        {ZONAS.map((z) => (
-          <Route
-            key={z.slug}
-            path={`/${z.slug}`}
-            element={<ZonaLanding slug={z.slug} />}
-          />
-        ))}
-        <Route path="/nosotros" element={<AboutUs />} />
-        <Route path="/presupuesto" element={<Presupuesto />} />
-        <Route path="/404" element={<Pagina404 />} />
-        <Route path="*" element={<Pagina404 />} />
-        <Route path="/terminos" element={<Terms />} />
-        <Route path="/noticias" element={<Noticias />} />
-        <Route path="/consejos" element={<Consejos />} />
-        <Route path="/noticias/:slug" element={<NoticiaDetalle />} />
-      </Routes>
+          {SERVICIOS.map((s) => (
+            <Route
+              key={s.slug}
+              path={`/servicios/${s.slug}`}
+              element={<RouteView k="servicio" slug={s.slug} />}
+            />
+          ))}
+          {ZONAS.map((z) => (
+            <Route
+              key={z.slug}
+              path={`/${z.slug}`}
+              element={<RouteView k="zona" slug={z.slug} />}
+            />
+          ))}
+          <Route path="/nosotros" element={<RouteView k="nosotros" />} />
+          <Route path="/presupuesto" element={<RouteView k="presupuesto" />} />
+          <Route path="/404" element={<RouteView k="pagina404" />} />
+          <Route path="*" element={<RouteView k="pagina404" />} />
+          <Route path="/terminos" element={<RouteView k="terminos" />} />
+          <Route path="/noticias" element={<RouteView k="noticias" />} />
+          <Route path="/consejos" element={<RouteView k="consejos" />} />
+          <Route path="/noticias/:slug" element={<RouteView k="noticia" />} />
+        </Routes>
       </Suspense>
     </div>
   );

@@ -12,7 +12,6 @@ import {
   FaTruck,
   FaFileAlt,
   FaHardHat,
-  FaPhoneAlt,
   FaWhatsapp,
   FaClipboardList,
 } from 'react-icons/fa';
@@ -288,9 +287,7 @@ const Interior = () => {
                 rel="noopener noreferrer"
               >
                 <FaWhatsapp /> Consultar por WhatsApp
-              </a>
-              <a className="btn-interior-telefono" href="tel:+5491163521258">
-                <FaPhoneAlt /> Llamar ahora
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
               </a>
             </div>
             <div className="interior-links">
@@ -306,8 +303,8 @@ const Interior = () => {
               <Link to="/servicios/instalaciones-electricas">
                 <FaHardHat aria-hidden="true" /> Instalaciones eléctricas
               </Link>
-              <Link to="/electricista-en-garin">
-                <FaTruck aria-hidden="true" /> Base en zona norte
+              <Link to="/electricista-en-matheu">
+                <FaTruck aria-hidden="true" /> Base en Matheu
               </Link>
             </div>
           </div>
