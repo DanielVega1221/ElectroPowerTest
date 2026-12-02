@@ -174,7 +174,7 @@ const Interior = () => {
             <span className="interior-section-badge">COBERTURA</span>
             <h2>Dónde trabajamos</h2>
             <p className="interior-lead">
-              Cubrimos las provincias limítrofes con foco en sus corredores
+              Cubrimos las provincias cercanas con foco en sus corredores
               industriales. La cobertura se coordina por proyecto y no incluye
               guardias de urgencia.
             </p>

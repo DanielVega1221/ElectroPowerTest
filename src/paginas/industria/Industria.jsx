@@ -110,7 +110,7 @@ const Industria = () => {
               Instalaciones eléctricas, media tensión y mantenimiento programado
               para plantas industriales, parques industriales y grandes comercios
               del corredor norte de Buenos Aires y, con desplazamiento coordinado,
-              en las provincias limítrofes. Un solo contratista eléctrico
+              en las provincias cercanas. Un solo contratista eléctrico
               responsable de tu operación continua.
             </p>
             <div className="industria-hero-badges">

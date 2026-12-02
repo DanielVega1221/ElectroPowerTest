@@ -120,17 +120,17 @@ const Navbar = () => {
             <span>Navegación</span>
           </li>
 
-          {/* Dropdown de secciones (solo desktop) */}
+          {/* Dropdown de accesos a la página principal (solo desktop) */}
           <li className="nav-dropdown desktop-only" ref={dropdownRef}>
             <button
               type="button"
               className="nav-dropdown-toggle"
               aria-expanded={isSectionsOpen}
               aria-haspopup="true"
-              aria-controls="menu-secciones"
+              aria-controls="menu-explorar"
               onClick={() => setIsSectionsOpen((open) => !open)}
             >
-              Secciones
+              Explorar
               <FaChevronDown
                 className={`nav-dropdown-chevron ${isSectionsOpen ? 'open' : ''}`}
                 aria-hidden="true"
@@ -138,7 +138,7 @@ const Navbar = () => {
             </button>
             <ul
               className={`nav-dropdown-menu ${isSectionsOpen ? 'open' : ''}`}
-              id="menu-secciones"
+              id="menu-explorar"
             >
               {SECTION_LINKS.map((link) => (
                 <li key={link.to}>
@@ -160,7 +160,7 @@ const Navbar = () => {
 
           {/* Anclas visibles solo en el menú móvil */}
           <li className="mobile-menu-label mobile-only">
-            <span>Secciones de la página principal</span>
+            <span>En la página principal</span>
           </li>
 
           {SECTION_LINKS.map((link) => (

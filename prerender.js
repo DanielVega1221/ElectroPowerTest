@@ -167,7 +167,7 @@ const postFaq = (p) =>
 
 const profesionalIndustria = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+  '@type': 'Service',
   name: 'ElectroPower | Servicios para Industrias',
   url: `${SITE}/industria`,
   description:
@@ -264,7 +264,12 @@ const articuloSchema = (p) => ({
   publisher: {
     '@type': 'Organization',
     name: 'ElectroPower',
-    logo: { '@type': 'ImageObject', url: `${SITE}/logo-512.png` },
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE}/logo-512.png`,
+      width: 512,
+      height: 512,
+    },
   },
 });
 

@@ -259,14 +259,14 @@ const AboutUs = () => {
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              Cobertura en zona norte y provincias limítrofes
+              Cobertura en zona norte y provincias cercanas
             </div>
-            <h2 className="coverage-title">De zona norte a las provincias limítrofes</h2>
+            <h2 className="coverage-title">De zona norte a las provincias cercanas</h2>
             <p className="coverage-description">
               Con base en Matheu (Escobar) atendemos urgencias y obras en toda la
               zona norte de Buenos Aires y CABA. Para proyectos industriales,
               realizamos obras con desplazamiento programado a las provincias
-              limítrofes, con el mismo estándar técnico y documentación.
+              cercanas, con el mismo estándar técnico y documentación.
             </p>
             <div className="clients-logos-grid">
               <div className="client-logo-card">

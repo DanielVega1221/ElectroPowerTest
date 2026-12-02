@@ -14,7 +14,7 @@ import logoQuest from '../../assets/logoquest.webp';
 import logoSmata from '../../assets/logosmata.png';
 import logoTerranova from '../../assets/logoterranova.webp';
 import logoWoodbridge from '../../assets/logowoodbridge.webp';
-import logoYpg from '../../assets/logoypg.webp';
+import logoYpf from '../../assets/logoypg.webp';
 import logoDilegno from '../../assets/logodilegno.webp';
 import logoCampagnoni from '../../assets/CAMPAGNONI.webp';
 
@@ -30,7 +30,7 @@ const clientLogos = [
   { src: logoSmata, alt: 'SMATA', w: 88, h: 28 },
   { src: logoTerranova, alt: 'Terranova', w: 41, h: 28 },
   { src: logoWoodbridge, alt: 'Woodbridge', w: 144, h: 28 },
-  { src: logoYpg, alt: 'YPG', w: 111, h: 28 },
+  { src: logoYpf, alt: 'YPF', w: 111, h: 28 },
   { src: logoDilegno, alt: 'Dilegno', w: 64, h: 28 },
   { src: logoCampagnoni, alt: 'Campagnoni', w: 83, h: 28 },
 ];
